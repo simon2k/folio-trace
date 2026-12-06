@@ -43,7 +43,7 @@
 - **Location**: `scripts/verify-workflow-environment.mjs:173–181`
 - **Detail**: Passed evidence is written before cleanup, and a later same-input failure neither invalidates nor replaces the previous report. A current-looking passed JSON can outlive a failed run.
 - **Fix**: Invalidate all requested mode reports before work, write explicit running/failed states with run/time identity, and publish passed only after successful cleanup. Add evidence-lifecycle regression.
-- **Decision**: PENDING
+- **Decision**: FIXED — every attempt invalidates prior success before work, records run/time identity, records failure, and publishes success only after cleanup. All-mode invalidates child reports first. Seven Node tests pass, including success→running→cleanup-failure evidence regression.
 
 ### F3 — Progressed checkpoints do not validate the retained anchor hash
 
@@ -67,7 +67,7 @@
 - **Location**: `scripts/verify-workflow-environment.mjs:55–64`
 - **Detail**: Three direct assertion fetches bypass the bounded signal used in waitHttp. An accepted connection that stalls can hang the local runner beyond its promised bound.
 - **Fix**: Use a shared bounded fetch helper for every HTTP request and test a stalled response.
-- **Decision**: PENDING
+- **Decision**: FIXED — every HTTP assertion consumes its body through readHttp with an AbortSignal deadline; stalled-body regression and all seven Node tests pass.
 
 ## Evidence and scope
 

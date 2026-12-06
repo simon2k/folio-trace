@@ -82,3 +82,37 @@ test('verification fixture receives the same nonprivileged configuration as the 
         await rm(dir, { recursive: true, force: true });
     }
 });
+test('latest evidence invalidates old success before work and records failure', async () => {
+    const { withEvidence } = await import('./verify-workflow-environment.mjs');
+    const directory = await mkdtemp(join(tmpdir(), 'f02-evidence-'));
+    try {
+        const success = await withEvidence('readiness', async () => ({ inputFingerprint: 'same' }), directory);
+        assert.equal(success.result, 'passed');
+        await assert.rejects(withEvidence('readiness', async () => {
+            const running = JSON.parse(await readFile(join(directory, 'readiness.json'), 'utf8'));
+            assert.equal(running.result, 'running');
+            assert.notEqual(running.runId, success.runId);
+            throw new Error('simulated cleanup failure');
+        }, directory));
+        const failed = JSON.parse(await readFile(join(directory, 'readiness.json'), 'utf8'));
+        assert.equal(failed.result, 'failed');
+        assert.ok(failed.finishedAt);
+        assert.notEqual(failed.runId, success.runId);
+    }
+    finally {
+        await rm(directory, { recursive: true, force: true });
+    }
+});
+test('HTTP deadline includes stalled response body consumption', async () => {
+    const { readHttp } = await import('./verify-workflow-environment.mjs');
+    const { createServer } = await import('node:http');
+    const server = createServer((_req, res) => { res.writeHead(200); res.write('{'); });
+    await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+    try {
+        await assert.rejects(readHttp(`http://127.0.0.1:${server.address().port}`, 30));
+    }
+    finally {
+        server.closeAllConnections();
+        await new Promise(resolve => server.close(resolve));
+    }
+});

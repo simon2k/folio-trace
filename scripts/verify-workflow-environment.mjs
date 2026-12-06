@@ -21,12 +21,15 @@ export function execute(args, options = {}, spawn = spawnSync) {
         throw new Error(`Docker ${args[0]} failed (${result.error?.code ?? result.status ?? 'unknown'}); no success recorded`);
     return result.stdout.trim();
 }
+export async function readHttp(url, timeoutMs = 3000) {
+    const response = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
+    return { status: response.status, body: await response.text() };
+}
 async function waitHttp(url, status) {
     const deadline = Date.now() + 30000;
     while (Date.now() < deadline) {
         try {
-            const response = await fetch(url, { signal: AbortSignal.timeout(3000) });
-            await response.arrayBuffer();
+            const response = await readHttp(url);
             if (response.status === status)
                 return;
         }
@@ -54,15 +57,15 @@ async function readiness(compose, dir) {
     compose(['up', '-d', 'ledger-provision', 'api', 'fixture-api']);
     await waitHttp(api + '/health/ready', 200);
     await waitHttp(fixture + '/health/ready', 200);
-    assert.equal((await fetch(api + '/__test/protected')).status, 404);
-    assert.equal((await (await fetch(fixture + '/__test/protected')).json()).invocations, 1);
+    assert.equal((await readHttp(api + '/__test/protected')).status, 404);
+    assert.equal(JSON.parse((await readHttp(fixture + '/__test/protected')).body).invocations, 1);
     compose(['stop', 'ledger']);
     await waitHttp(api + '/health/ready', 503);
     await waitHttp(fixture + '/__test/protected', 503);
     compose(['start', 'ledger']);
     await waitHttp(api + '/health/ready', 200);
     await waitHttp(fixture + '/health/ready', 200);
-    assert.equal((await (await fetch(fixture + '/__test/protected')).json()).invocations, 2);
+    assert.equal(JSON.parse((await readHttp(fixture + '/__test/protected')).body).invocations, 2);
     for (const [key, value] of [['LEDGER_PROBE_PASSWORD', '0'.repeat(64)], ['LEDGER_DATABASE', 'missing_database']]) {
         const override = join(dir, 'negative.yaml');
         await writeFile(override, `services:\n  fixture-api:\n    environment:\n      ${key}: "${value}"\n`, { mode: 0o600 });
@@ -149,14 +152,41 @@ export async function inputFingerprint() {
     }
     return hash.digest('hex');
 }
-async function run(mode) {
-    if (mode === 'all') {
-        const { verifyPackaging } = await import('./verify-workflow-packaging.mjs');
-        await verifyPackaging(execute);
-        for (const scenario of ['readiness', 'durability', 'upgrade'])
-            await run(scenario);
-        return;
+async function writeEvidence(mode, report, directory) {
+    await mkdir(directory, { recursive: true });
+    await writeFile(join(directory, `${mode}.json`), JSON.stringify(report, null, 2) + '\n');
+}
+export async function withEvidence(mode, action, directory = '.workflow-evidence') {
+    const attempt = { scenario: mode, runId: randomUUID(), startedAt: new Date().toISOString() };
+    await writeEvidence(mode, { ...attempt, result: 'running' }, directory);
+    try {
+        const detail = await action();
+        const evidence = { ...detail, ...attempt, finishedAt: new Date().toISOString(), result: 'passed' };
+        await writeEvidence(mode, evidence, directory);
+        return evidence;
     }
+    catch (error) {
+        await writeEvidence(mode, { ...attempt, finishedAt: new Date().toISOString(), result: 'failed' }, directory);
+        throw error;
+    }
+}
+async function run(mode) {
+    const evidence = await withEvidence(mode, async () => {
+        if (mode === 'all') {
+            // Invalidate prior child reports even if packaging or an earlier mode fails.
+            for (const scenario of ['readiness', 'durability', 'upgrade'])
+                await writeEvidence(scenario, { scenario, result: 'pending', startedAt: new Date().toISOString() }, '.workflow-evidence');
+            const { verifyPackaging } = await import('./verify-workflow-packaging.mjs');
+            await verifyPackaging(execute);
+            for (const scenario of ['readiness', 'durability', 'upgrade'])
+                await run(scenario);
+            return {};
+        }
+        return runScenario(mode);
+    });
+    console.log(JSON.stringify(evidence));
+}
+async function runScenario(mode) {
     const project = createProjectName();
     await assertUnusedProject(project);
     const dir = await mkdtemp(join(tmpdir(), project + '-'));
@@ -171,11 +201,9 @@ async function run(mode) {
         const results = mode === 'readiness' ? await readiness(compose, dir) : await survival(compose, dir, mode === 'upgrade');
         assert.equal(await inputFingerprint(), fingerprint, 'verification inputs changed during scenario');
         const evidence = { inputFingerprint: fingerprint, node: process.version, platform: `${process.platform}/${process.arch}`, docker: execute(['version', '--format', '{{.Server.Version}}']), compose: execute(['compose', 'version', '--short']), imagePins: [...new Set(imagePins)].sort(), sdk: 'github.com/codenotary/immudb@v1.12.2', scenario: mode, result: 'passed', durationMs: Date.now() - started, targetVersion: '1.12.2', ...(mode === 'upgrade' ? { fromVersion: '1.12.1' } : {}), checkpoints: results ?? [] };
-        await mkdir('.workflow-evidence', { recursive: true });
-        await writeFile(join('.workflow-evidence', `${mode}.json`), JSON.stringify(evidence, null, 2) + '\n');
         compose(['--profile', 'tools', 'down', '--volumes', '--remove-orphans']);
         await rm(dir, { recursive: true, force: true });
-        console.log(JSON.stringify(evidence));
+        return evidence;
     }
     catch (error) {
         console.error(JSON.stringify({ scenario: mode, result: 'failed', project, privateEnvironmentDirectory: dir, error: error instanceof Error ? error.message : 'unknown failure' }));
