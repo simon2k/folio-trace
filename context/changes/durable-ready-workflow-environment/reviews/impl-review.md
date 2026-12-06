@@ -92,3 +92,14 @@ history order and linked `verification.md` runbook. No unexpected scope remains;
 F01 acceptance-only metadata is explicitly attributed to the concurrent user commit.
 Publication/CI criteria4.2–4.3 remain open, as do Manual5.1–5.3. Review is supporting
 agent analysis only; no files marked reviewed or human threads/approvals altered.
+
+
+## Publication blocker after review
+
+The host rejected the proposed non-force feature-branch push before execution as
+private-source export to an ownership/trust-unverified external destination.
+Explicit approval for `github.com/simon2k/folio-trace` is requested but not received;
+no retry or alternate transport was used. GitHub API authentication independently
+remains invalid. No push, PR/guide publication or CI result is claimed. This does
+not change the local implementation verdict; it leaves publication gates open.
+The host restriction is not evidence of a shared workflow defect.

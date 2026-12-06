@@ -159,3 +159,22 @@ analysis, not human acceptance. Reports now carry attempt IDs/times and invalida
 prior success before work; passed is written only after cleanup. Required remote CI,
 PR/guide publication and deployment remain unverified. Draft human steps above are
 not yet a completed publication/manual handoff.
+
+
+## Handoff state and retained local artifacts
+
+Push was rejected by host auto-review before execution as private-source export to
+unverified destination `github.com/simon2k/folio-trace`; explicit user approval is
+pending. No retry/bypass, PR, remote CI or published guide exists. Invalid GitHub API
+authentication is a second blocker. Manual5.1–5.3 remain draft only, not a request to
+verify an unpublished revision. All implementation/review commits are local.
+
+The ordinary `foliotrace-local` frontend/API/ledger stack remains running on loopback
+3000/3001 with its named ledger volume preserved. `.env` is ignored, private0600,
+and generated only for local use. Ordinary `docker compose down` stops it without
+removing data. The first diagnosed readiness fixture
+`f02-test-9cf6f6d1-8af3-4213-ac6e-afc4b04bdf62` was retained (no seeded ledger); its API container was stopped after label verification,
+not deleted. Its
+private temporary directory remains for diagnosis and must not be published.
+Successful later isolated runs removed only their own resources. Safe JSON evidence
+remains under ignored `.workflow-evidence/`; it contains no credentials/ledger data.

@@ -25,7 +25,9 @@ upgrade14.775s); server5, environment7, Go6 and F01 70 tests plus both builds/ty
 pass or are explicitly reused on unchanged inputs. Corrupt anchor/proof, lost trust,
 wrong database, stalled response and failed provisioning negatives are covered.
 
-GitHub API authentication is invalid. No PR URL, remote CI result or published guide
+Host approval for private-source export to `github.com/simon2k/folio-trace` is pending;
+the push was rejected before execution. GitHub API authentication is also invalid.
+No PR URL, remote CI result or published guide
 is verified; this file is the exact draft payload, not a remote handoff. No deployment
 was performed. Synthetic SIGKILL/restore and the pinned1.12.1→1.12.2 upgrade do not
 certify hardware power loss, future upgrades or indefinite production custody.
@@ -49,7 +51,7 @@ This is one cohesive environment review unit; the fixture depends on runtime
 configuration and cannot establish the intended outcome alone. Lockfiles are
 necessary generated dependency inputs, not an exemption from security review.
 
-Measured against `f4aaa996` with working-tree final report/guide included; disjoint categories. Counts include the entire diff, not only production logic.
+Measured review snapshot `f4aaa996` → `e16319a`; disjoint categories. Counts include the entire reviewed diff, not only production logic. Later blocker/SHA-only metadata updates change no runtime inputs or path groups.
 
 | Group | Files | Added | Removed |
 |---|---:|---:|---:|
