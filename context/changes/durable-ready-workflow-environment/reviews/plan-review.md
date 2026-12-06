@@ -63,7 +63,7 @@ One independent deep-grounding agent checked source/config claims, caller blast 
   - **Tradeoff**: Adds explicit test-build targets and one fixture entrypoint, not another application service in normal startup.
   - **Confidence**: HIGH — the gap is internal to the stated package/image contracts.
   - **Blind spot**: Actual image builds and integration behavior remain implementation-stage checks.
-- **Decision**: PENDING
+- **Decision**: FIXED — tools dispatch compiled Go tests in a verification target; the server has an explicit test entrypoint/verification target and Phase 2 Compose override. Production-route absence and invocation-count checks are specified; structural and brief alignment checks pass.
 
 ## Execution prerequisites and limits
 
