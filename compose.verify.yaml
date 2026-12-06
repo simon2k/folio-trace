@@ -20,3 +20,35 @@ services:
         condition: service_completed_successfully
     networks: [ledger, edge]
     ports: !override ["127.0.0.1::3001"]
+  ledger-provision:
+    environment:
+      LEDGER_WRITER_PASSWORD: ${LEDGER_WRITER_PASSWORD:?Verification runner supplies synthetic writer}
+  ledger-tools:
+    environment:
+      LEDGER_HOST: ledger
+      LEDGER_DATABASE: ${LEDGER_DATABASE:?Generate .env first}
+      LEDGER_WRITER_PASSWORD: ${LEDGER_WRITER_PASSWORD:?Verification runner supplies synthetic writer}
+      STATE_DIR: /state
+    volumes: [verifier-state:/state]
+  state-init:
+    profiles: [tools]
+    image: busybox:1.37.0-musl@sha256:f6a95d611e0a8780fabdb2aec43e31275b2720dfefa3e41b16835bfc42454478
+    command: [sh, -c, "chown 3322:3322 /state && chmod 700 /state"]
+    volumes: [verifier-state:/state]
+    network_mode: none
+  backup-copy:
+    profiles: [tools]
+    image: busybox:1.37.0-musl@sha256:f6a95d611e0a8780fabdb2aec43e31275b2720dfefa3e41b16835bfc42454478
+    command: [sh, -c, 'test -z "$$(ls -A /destination)" && cp -a /source/. /destination/']
+    volumes: [ledger-data:/source:ro, ledger-backup:/destination]
+    network_mode: none
+  restore-copy:
+    profiles: [tools]
+    image: busybox:1.37.0-musl@sha256:f6a95d611e0a8780fabdb2aec43e31275b2720dfefa3e41b16835bfc42454478
+    command: [sh, -c, 'test -z "$$(ls -A /destination)" && cp -a /source/. /destination/']
+    volumes: [ledger-backup:/source:ro, ledger-restore:/destination]
+    network_mode: none
+volumes:
+  verifier-state: {}
+  ledger-backup: {}
+  ledger-restore: {}

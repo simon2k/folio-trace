@@ -28,9 +28,9 @@ Dependency: F-01 contract/tooling is present and its saved full implementation r
 | jira_start | Jira In Progress | skipped | No ticket supplied |
 | plan | Plan and brief | complete | Plan/brief saved; paths, scope and Phase–Progress mapping validated |
 | plan_review | Plan review | complete | SOUND pass 2/3; three findings fixed; current fingerprints and validation in reviews/plan-review.md |
-| implementation | Development | in_progress | Phases 1–2 verified; next required development step 3.1 (history-survival tooling) |
-| implementation_review | Implementation review | pending | Follow development and final checks |
-| publication | Push and PR | blocked | Invalid GitHub authentication; remote base unverified |
+| implementation | Development | complete | Phases 1–3 local automated criteria verified; full cross-phase review is next |
+| implementation_review | Implementation review | in_progress | Required full cross-phase review; local final gate passed, remote CI still unobserved |
+| publication | Push and PR | blocked | Invalid GitHub API authentication; SSH main/base now verified, feature not yet pushed |
 | jira_complete | Jira summary and eligible status | skipped | No ticket supplied |
 | manual | Human verification | pending | Follow review/publication; no automatic confirmation |
 | finalization | Final metadata and push | pending | All required evidence and final push remain pending |
@@ -40,3 +40,5 @@ Implementation preflight refresh: elevated read-only Docker access succeeds (dae
 Step 1.1 evidence: Node 24.14.0/npm 11.9.0; root and server clean locked installs succeeded, frontend typecheck/build and server typecheck/build passed. Two named server configuration tests and one environment-generation test pass with elevated process isolation. Their initial missing-module failures established RED; no live ledger behavior is claimed. Root package manifest/lock remain unchanged.
 
 Phases 1–2 evidence: pinned Compose images build/start; frontend responds, real readiness is 200, repeat provisioning succeeds. Five server HTTP/config/redaction tests, five Node configuration/orchestration tests and two compiled Go policy tests pass. Isolated readiness rehearsal passes (final formatted inputs: 24.8 seconds). Initial fixture-override miswiring was reproduced with a failing parity test, fixed, and rerun successfully; no shared workflow gap established. Runtime evidence and limits are in verification.md. Full durability/upgrade checks, implementation review and publication remain pending.
+
+Phase 3: final all-mode passed packaging, readiness (45.3s), durability (27.0s; tx3→4→5→6), upgrade (14.8s; tx3→4), proof-byte rejection and transport-timeout denial. Final input fingerprint bda96bbab91de69a3a9bdadfa23685d7cc801990273f18dd7fd4e784c5b7d851. Cross-phase local regression passes; six Go tests, five server tests, 75 combined environment/F-01 tests. CI definition/runbooks added; CI execution and full implementation review are not inferred from these local checks.

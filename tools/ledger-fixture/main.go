@@ -95,6 +95,25 @@ func provision(ctx context.Context, c config) error {
 			return err
 		}
 	}
+	if writer := os.Getenv("LEDGER_WRITER_PASSWORD"); writer != "" {
+		if !password.MatchString(writer) || writer == c.adminPassword || writer == c.probePassword {
+			return errors.New("invalid fixture writer")
+		}
+		foundWriter := false
+		for _, u := range users.Users {
+			if string(u.User) == "foliotrace_fixture" {
+				foundWriter = true
+				if !u.Active || len(u.Permissions) != 1 || u.Permissions[0].Database != c.database || u.Permissions[0].Permission != 2 {
+					return errors.New("fixture writer conflict")
+				}
+			}
+		}
+		if !foundWriter {
+			if err := admin.CreateUser(ctx, []byte("foliotrace_fixture"), []byte(writer), 2, c.database); err != nil {
+				return err
+			}
+		}
+	}
 	// Verify the supplied existing password, never change it to make startup pass.
 	probe := newClient(c.host)
 	if err := probe.OpenSession(ctx, []byte(c.probeUser), []byte(c.probePassword), c.database); err != nil {
@@ -112,7 +131,15 @@ func provision(ctx context.Context, c config) error {
 }
 
 func run() error {
-	if len(os.Args) != 2 || os.Args[1] != "provision" {
+	if len(os.Args) != 2 {
+		return errors.New("unsupported command")
+	}
+	if os.Args[1] == "seed" || os.Args[1] == "verify" || os.Args[1] == "check-tampered" {
+		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+		defer cancel()
+		return runFixture(ctx, os.Args[1])
+	}
+	if os.Args[1] != "provision" {
 		return errors.New("unsupported command")
 	}
 	c, err := loadConfig()

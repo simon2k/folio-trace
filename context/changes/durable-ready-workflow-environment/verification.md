@@ -21,4 +21,113 @@ The first isolated run failed because Compose `extends` in the verification over
 
 ## Remaining gates
 
-Durability/backup/upgrade harness, packaging regressions, CI, full cross-phase implementation review and publication remain incomplete. Readiness is availability only, never document-integrity verification. Final manual instructions will be completed against the implemented and published revision; no PR/deployment is claimed yet.
+Full cross-phase implementation review and remote publication/check evidence remain incomplete. The checks-only CI definition exists, but no remote run is observed. Readiness is availability only, never document-integrity verification. Final manual instructions will be completed against the implemented and published revision; no PR/deployment is claimed yet.
+
+## Draft human runbook — Manual 5.1–5.3 (not yet requested or confirmed)
+
+Publication and deployment are not verified. These are local-only draft checks, not
+an assertion that a staging/product target is ready. Use the eventual published
+revision and report its SHA with each result. Prerequisites: disposable checkout,
+Node 24.14.0, Docker Engine/Compose with `!override` support, registry access, free
+disk, and unused loopback ports 3000/3001. No product account/data is required.
+Never reuse an unknown project or existing `.env`/ledger volume; choose a fresh
+explicit project name for manual setup and retain it throughout these commands.
+Do not paste generated credentials or full Compose configuration into evidence.
+
+### 5.1 — Starter and truthful readiness
+
+1. In the clean checkout, run `node scripts/init-workflow-environment.mjs`, then
+   `docker compose --project-name f02-manual-<unique> build`. Confirm the generator
+   refuses a second invocation rather than replacing `.env`.
+2. Start only the API with `docker compose --project-name f02-manual-<unique> up -d --no-deps api`.
+   `curl -i http://localhost:3001/health/live` should return 200;
+   `curl -i http://localhost:3001/health/ready` should return 503 within a bounded wait.
+3. Run `docker compose --project-name f02-manual-<unique> up -d`.
+   Observe ready becomes 200 after provisioning. Open `http://localhost:3000` and
+   confirm the unchanged React Router starter; no document UI/security claims.
+4. Confirm `docker compose --project-name f02-manual-<unique> ps` shows only frontend/API
+   loopback ports, no ledger host ports. Report the observed statuses and screenshot
+   if helpful; do not include credentials. No visual acceptance has been inferred by the agent.
+
+### 5.2 — Denial, diagnostics and recovery
+
+1. With the same manual project healthy, run `docker compose --project-name f02-manual-<unique> stop ledger`.
+   Repeat ready/liveness: 503/200, respectively. Inspect `docker compose --project-name
+   f02-manual-<unique> logs api`: request IDs, coarse route/status/duration/failure only;
+   no passwords, bearer tokens, raw query/body, document or actor data.
+2. Run `node scripts/verify-workflow-environment.mjs readiness`. This independently
+   disposable project checks the actual test-only guarded handler remains uninvoked
+   during failures, recovers afterward, and cannot be served by the runtime API.
+   Expect exit 0 and a passed summary. The ordinary API has no protected product route.
+3. Run `docker compose --project-name f02-manual-<unique> start ledger`; ready returns
+   200. No endpoint should use “Verified” to describe readiness. Report any delay or
+   unexpected disclosure. Run `docker compose --project-name f02-manual-<unique> down`
+   when done; do not add `--volumes`, so manual ledger history is retained.
+
+### 5.3 — Retained history, restore and upgrade limits
+
+1. Run `node scripts/verify-workflow-environment.mjs durability` and then
+   `node scripts/verify-workflow-environment.mjs upgrade`. Expect each to exit 0,
+   preserve all original synthetic versions/events, advance checkpoints on verified
+   appends, and report deterministic SDK rejection of changed proof bytes.
+2. Inspect `.workflow-evidence/durability.json` and `upgrade.json`: source fingerprint,
+   pinned image/SDK versions, transaction progression and durations; no secrets.
+   Read README's cold restore and failure-diagnosis instructions. Confirm ledger
+   and retained state are separate, backups are cold, restore targets are fresh,
+   and failure does not silently reset trust or clean evidence.
+3. Confirm ordinary manual-project stop/start preserves its named volume. Successful
+   automated rehearsals delete only their own disposable volumes; failed rehearsals
+   retain project/private-directory identifiers for diagnosis. Cleanup owner is the
+   human after diagnosis; never delete developer volumes to make a proof pass.
+4. Explicitly acknowledge the limits: synthetic-only evidence, specific upgrade pair,
+   no hardware-power-loss guarantee, no production backup/custody certification, and
+   actual document authorization/access logging/latency acceptance remain downstream.
+
+Current-project automated E2E recommendations are the three scenario commands above
+(or `all`, which also covers dirty packaging). Unit/specification commands are in
+README. These instructions do not imply CI, deployment, human code approval or
+Manual acceptance; all three canonical Manual rows remain unchecked.
+
+
+## Phase 3 evidence (2026-12-06)
+
+- Pinned Go SDK fixture now explicitly enrolls only during seed; six compiled tests
+  reject missing/corrupt state, wrong database/endpoint/server UUID, rollback/hash
+  conflicts, returned-byte/transaction mismatch, privileged probe users and retention.
+  The live negative fixture wraps the actual SDK service response to alter one byte
+  and requires `ErrCorruptedData`; a bounded delayed service must return the timeout.
+- Dirty-context packaging passed for both actual `.dockerignore` files using only
+  synthetic sentinels. Source remained available; local env, dependencies, stale
+  output and evidence were absent from exported build inputs. Normal runtime excludes
+  compiled test sources and the ordinary API's sentinel route returns 404.
+- Initial durability run passed in 62.8s; initial upgrade passed in 47.3s with seed
+  checkpoint tx3 then verified append tx4. These were preliminary, superseded by the
+  final full-run evidence below after added timeout/failed-provisioning assertions.
+- Initial `all` entrypoint failed with exit13 because its dynamic packaging import
+  formed a top-level-await cycle. Removing the packaging module's static back-edge
+  and passing the executor explicitly fixed that failure. No Docker project/data
+  was created by the failed all-mode entrypoint. This was caught by the final gate,
+  not a supported shared-workflow defect; no skill/rule was changed.
+- Final frontend typecheck/build, server typecheck/build+five named tests, 70 F-01
+  tests, five environment tests, and the F-01 specification checker passed locally.
+  The unchanged root/server npm locks and installed dependency graph reuse the
+  successful locked installs from step1.1; Docker builds also execute `npm ci`.
+- Workflow action pins were resolved from official tag refs: checkout v7.0.1 and
+  setup-node v7.1.0. See [checkout releases](https://github.com/actions/checkout/releases)
+  and [setup-node releases](https://github.com/actions/setup-node/releases). Workflow
+  has contents:read, no persisted checkout credentials, no production secrets/deploy.
+- Remote preflight refresh: SSH `origin/main` matches recorded f4aaa996, feature branch
+  absent. GitHub API authentication still invalid; PR/remote CI unobserved, not waived.
+
+### Final local full-run evidence
+
+`node scripts/verify-workflow-environment.mjs all` exited 0 on input SHA-256 `bda96bbab91de69a3a9bdadfa23685d7cc801990273f18dd7fd4e784c5b7d851`. The runner hashes sorted Git-tracked/unignored paths and bytes, excluding change/foundation documentation, README and AGENTS; it checks inputs did not change during each scenario. All runtime/config/test/lock/workflow inputs are covered. Sanitized reports are locally available under ignored `.workflow-evidence/`; this summary, not private fixture data, is committed.
+
+| Scenario | Duration | Observed result |
+|---|---:|---|
+| packaging | part of all | Both dirty contexts exclude harmless secret/dependency/output sentinels |
+| readiness | 45.261s | Cold/failure/recovery; bad credentials/database; failed required provisioner prevents normal API startup |
+| durability | 26.970s | Seed tx3; restart tx4; SIGKILL/recreation tx5; cold fresh-volume restore tx6; original entries/proofs retained |
+| upgrade | 14.779s | Pinned 1.12.1 seed tx3 → 1.12.2 verified append tx4; original entries/proofs retained |
+
+Both survival modes reject deterministic altered proof bytes and a delayed transport through the actual SDK verification entrypoint. Successful fixture resources were cleaned; no developer volumes removed. All commands ran from the repository root on Linux x64, Node24.14.0, Docker29.9.3/Compose5.7.0. Image digests are recorded in the manifests and safe local reports. No remote CI, human acceptance or deployment is claimed.

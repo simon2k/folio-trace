@@ -1,0 +1,41 @@
+name: Verify local workflow foundation
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24.14.0'
+          package-manager-cache: false
+      - name: Locked installs and frontend regression
+        run: |
+          npm ci
+          npm --prefix server ci
+          npm run typecheck
+          npm run build
+          npm --prefix server run typecheck
+          npm --prefix server test
+      - name: Specification and orchestration regressions
+        run: |
+          node --test scripts/verify-integrity-contract.test.mjs scripts/workflow-environment.test.mjs
+          node scripts/verify-integrity-contract.mjs
+      - name: Isolated Docker lifecycle and packaging checks
+        run: node scripts/verify-workflow-environment.mjs all
+      - name: Sanitized scenario evidence
+        if: always()
+        run: |
+          if [ -d .workflow-evidence ]; then
+            for report in .workflow-evidence/*.json; do
+              [ -f "$report" ] && cat "$report"
+            done
+          fi

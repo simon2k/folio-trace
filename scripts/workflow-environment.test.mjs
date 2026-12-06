@@ -72,6 +72,8 @@ test('verification fixture receives the same nonprivileged configuration as the 
     try {
         const env = join(dir, '.env');
         await initializeEnvironment(env);
+        const { appendFile } = await import('node:fs/promises');
+        await appendFile(env, `LEDGER_WRITER_PASSWORD=${'b'.repeat(64)}\n`);
         const model = JSON.parse(execFileSync('docker', ['compose', '--env-file', env, '-f', 'compose.yaml', '-f', 'compose.verify.yaml', 'config', '--format', 'json'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }));
         assert.equal(JSON.stringify(model.services['fixture-api'].environment) === JSON.stringify(model.services.api.environment), true, 'fixture/API configuration mismatch');
         assert.equal(model.services['fixture-api'].depends_on['ledger-provision'].condition, 'service_completed_successfully');

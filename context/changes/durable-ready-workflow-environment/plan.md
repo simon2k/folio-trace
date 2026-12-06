@@ -165,24 +165,24 @@ Official sources checked 2026-12-06 (version-specific source takes precedence ov
 #### Automated
 
 - [x] 1.1 Clean installs and isolated builds pass: `npm ci`, `npm --prefix server ci`, `npm run typecheck`, `npm run build`, `npm --prefix server run typecheck` and `npm --prefix server run build`. — 81f7d67
-- [x] 1.2 Configuration and provisioning tests pass: `node --test scripts/workflow-environment.test.mjs` and `docker compose --profile tools run --rm ledger-tools test`.
-- [x] 1.3 With generated local credentials, `docker compose config --quiet` and `docker compose up --build -d` succeed; only frontend/API loopback ports are published, ledger data persists in its named volume and the existing frontend responds.
+- [x] 1.2 Configuration and provisioning tests pass: `node --test scripts/workflow-environment.test.mjs` and `docker compose --profile tools run --rm ledger-tools test`. — 4f80fbb
+- [x] 1.3 With generated local credentials, `docker compose config --quiet` and `docker compose up --build -d` succeed; only frontend/API loopback ports are published, ledger data persists in its named volume and the existing frontend responds. — 4f80fbb
 
 ### Phase 2: Fail-closed readiness and bounded diagnostics
 
 #### Automated
 
-- [x] 2.1 `npm --prefix server test` passes readiness, guard, recovery, timeout and diagnostic-redaction tests, including a real HTTP test-only guarded handler that is never invoked when readiness fails.
-- [x] 2.2 `node scripts/verify-workflow-environment.mjs readiness` passes cold-start, wrong credentials/database, stopped-ledger, recovery and direct-API denial checks against an isolated Compose project.
+- [x] 2.1 `npm --prefix server test` passes readiness, guard, recovery, timeout and diagnostic-redaction tests, including a real HTTP test-only guarded handler that is never invoked when readiness fails. — 4f80fbb
+- [x] 2.2 `node scripts/verify-workflow-environment.mjs readiness` passes cold-start, wrong credentials/database, stopped-ledger, recovery and direct-API denial checks against an isolated Compose project. — 4f80fbb
 
 ### Phase 3: History survival and repeatable verification
 
 #### Automated
 
-- [ ] 3.1 `docker compose --profile tools run --rm ledger-tools test` and `node --test scripts/workflow-environment.test.mjs` pass proof/checkpoint failure and safe orchestration tests.
-- [ ] 3.2 `node scripts/verify-workflow-environment.mjs durability` proves acknowledged fixture bytes, transaction bindings and cryptographic verification survive restart, forced stop/container recreation and cold backup/restore with the previously retained verifier state.
-- [ ] 3.3 `node scripts/verify-workflow-environment.mjs upgrade` proves the isolated pinned 1.12.1-to-1.12.2 rehearsal retains existing history/proofs and permits a new verified append; failed verification exits nonzero without resetting trust or touching developer volumes.
-- [ ] 3.4 `node scripts/verify-workflow-environment.mjs all` plus `npm --prefix server test`, both application typechecks/builds, `node --test scripts/verify-integrity-contract.test.mjs` and `node scripts/verify-integrity-contract.mjs` pass on final inputs; local instructions and the checks-only CI workflow invoke the same gates.
+- [x] 3.1 `docker compose --profile tools run --rm ledger-tools test` and `node --test scripts/workflow-environment.test.mjs` pass proof/checkpoint failure and safe orchestration tests.
+- [x] 3.2 `node scripts/verify-workflow-environment.mjs durability` proves acknowledged fixture bytes, transaction bindings and cryptographic verification survive restart, forced stop/container recreation and cold backup/restore with the previously retained verifier state.
+- [x] 3.3 `node scripts/verify-workflow-environment.mjs upgrade` proves the isolated pinned 1.12.1-to-1.12.2 rehearsal retains existing history/proofs and permits a new verified append; failed verification exits nonzero without resetting trust or touching developer volumes.
+- [x] 3.4 `node scripts/verify-workflow-environment.mjs all` plus `npm --prefix server test`, both application typechecks/builds, `node --test scripts/verify-integrity-contract.test.mjs` and `node scripts/verify-integrity-contract.mjs` pass on final inputs; local instructions and the checks-only CI workflow invoke the same gates.
 
 ### Phase 4: Implementation Review and Publication
 
