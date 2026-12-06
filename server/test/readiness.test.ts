@@ -79,9 +79,12 @@ test('global guard blocks handler execution, recovers, and never exempts a URL p
     try {
         assert.equal((await fetch(`${url}/health/live`)).status, 200);
         assert.equal((await fetch(`${url}/health/ready`)).status, 503);
-        for (const path of ['/__test/protected', '/health/not-public'])
-            assert.equal((await fetch(url + path)).status, 503);
-        assert.equal(invocations, 0);
+        for (const failure of ['denied', 'wrong-db', 'malformed', 'oversize', 'stall']) {
+            mode.value = failure;
+            for (const path of ['/__test/protected', '/health/not-public'])
+                assert.equal((await fetch(url + path)).status, 503, failure);
+            assert.equal(invocations, 0, `${failure} invoked a guarded handler`);
+        }
         mode.value = 'ready';
         assert.equal((await fetch(`${url}/health/ready`)).status, 200);
         assert.equal((await fetch(`${url}/__test/protected`)).status, 200);

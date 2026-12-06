@@ -33,7 +33,7 @@
 - **Location**: `server/test/readiness.test.ts:65–91`
 - **Detail**: Real guarded-handler counters are asserted only on authentication denial, while wrong-database/malformed/oversized/stalled responses are probe-only tests. The plan explicitly calls for handler non-execution on all failure paths.
 - **Fix**: Parameterize the existing guarded HTTP test across all fake-ledger failures, assert unchanged count and recovery.
-- **Decision**: PENDING
+- **Decision**: FIXED — parameterized real HTTP guard across denied/wrong-db/malformed/oversize/stall; unchanged handler count and recovery asserted. Server five named tests (guard test 4.1s) and strict typecheck passed.
 
 ### F2 — Failed reruns can leave apparently current passed evidence
 
