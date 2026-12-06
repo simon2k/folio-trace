@@ -9,7 +9,7 @@
 - **Verdict**: REVISE
 - **Review passes**: 1/3
 - **Stop reason**: None; two bounded specification fixes ready for automatic application
-- **Findings**: 0 critical, 2 warnings, 0 observations; 1 FIXED, 1 PENDING
+- **Findings**: 0 critical, 2 warnings, 0 observations; 2 FIXED, 0 PENDING
 
 ## Verdicts
 
@@ -54,7 +54,7 @@ Primary references re-opened on 2026-12-06: [verified reads](https://immudb.io/d
 - **Location**: Phase 2 / Contract and Tests
 - **Detail**: The only explicit release invariant checks verified integrity plus `accessEvent: required-before-release`. The latter states a requirement, not successful recording. IEC-009 (unauthorized) or IEC-010 (failed/unknown recording) can retain both values while incorrectly declaring `contentRelease: allow`; the enumerated mutation tests do not require rejection of this case. This leaves two of the PRD's three gates outside the checker's promised deny/allow consistency coverage.
 - **Fix**: Require the checker to reject non-deny release for IEC-009 and IEC-010 regardless of verified integrity/event requirement, and add independent mutations changing each to allow with those otherwise-valid values. Clarify that expected event requirements do not assert observed recording success.
-- **Decision**: PENDING
+- **Decision**: FIXED — explicitly bound IEC-009/010 to deny regardless of otherwise-valid integrity/event fields and added two independent diagnostic mutation tests to the plan; synchronized the brief. Four-phase/eleven-row parity, eighteen stable IDs, all-pending execution state and whitespace checks passed. This specifies future tests; none has been implemented or executed.
 
 ## Input fingerprints
 

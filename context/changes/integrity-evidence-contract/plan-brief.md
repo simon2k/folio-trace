@@ -33,7 +33,7 @@ Out of scope: live verification/export, auth, ledger schema, witness service, UI
 ## Approach and Phases
 
 1. Write the foundation contract and scenario catalogue, with clear claim boundaries and downstream obligations.
-2. Add the structural/coverage validator and mutation tests; no cryptographic verifier or new dependencies.
+2. Add the structural/coverage validator and mutation tests, including unauthorized and failed-recording cases that must deny even with valid integrity and a stated event requirement; no cryptographic verifier or new dependencies.
 3. Run implementation review and final checks when implementation is authorized; publish only after an authorized remote exists. Do not merge.
 4. Obtain explicit human confirmation of trust boundaries and representative scenario outcomes.
 
