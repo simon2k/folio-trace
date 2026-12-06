@@ -1,0 +1,455 @@
+{
+  "schemaVersion": 1,
+  "scenarios": [
+    {
+      "id": "IEC-001",
+      "category": "valid",
+      "title": "Valid authorized version/evidence and durable event permits release",
+      "prdRefs": [
+        "FR-005",
+        "FR-010",
+        "FR-012",
+        "FR-013",
+        "NFR-03",
+        "NFR-04",
+        "NFR-05"
+      ],
+      "given": "Approved reader alice may preview doc-A version 1; its exact bytes and inclusion/consistency evidence validate against auditor-held ledger-A checkpoint 40; the release event is durably committed.",
+      "when": "Authorize the exact version/action, verify its bytes and evidence, commit the mandatory event, then release.",
+      "then": "Valid authorized version/evidence and durable event permits release. No proof of human reading, reliable wall-clock time, or unrecorded real-world activity.",
+      "expected": {
+        "integrity": "verified",
+        "historyCompleteness": "not-evaluated",
+        "contentRelease": "allow",
+        "accessEvent": "required-before-release"
+      },
+      "proves": "Acceptance obligation: Valid authorized version/evidence and durable event permits release.",
+      "doesNotProve": "No proof of human reading, reliable wall-clock time, or unrecorded real-world activity."
+    },
+    {
+      "id": "IEC-002",
+      "category": "content-tamper",
+      "title": "Changed document bytes fail verification and deny release",
+      "prdRefs": [
+        "FR-005",
+        "FR-010",
+        "FR-012",
+        "FR-013",
+        "NFR-03",
+        "NFR-04",
+        "NFR-05"
+      ],
+      "given": "Ledger-A checkpoint 40 commits doc-A version 1; the supplied file has one byte changed from that committed digest.",
+      "when": "Hash the received bytes and validate against the committed version.",
+      "then": "Changed document bytes fail verification and deny release. No claim that physical modification was prevented.",
+      "expected": {
+        "integrity": "failed",
+        "historyCompleteness": "not-evaluated",
+        "contentRelease": "deny",
+        "accessEvent": "required-before-release"
+      },
+      "proves": "Acceptance obligation: Changed document bytes fail verification and deny release.",
+      "doesNotProve": "No claim that physical modification was prevented."
+    },
+    {
+      "id": "IEC-003",
+      "category": "metadata-tamper",
+      "title": "Substituted version/digest or bound metadata fails",
+      "prdRefs": [
+        "FR-005",
+        "FR-010",
+        "FR-012",
+        "FR-013",
+        "NFR-03",
+        "NFR-04",
+        "NFR-05"
+      ],
+      "given": "The receipt commits doc-A version 1 and its bound digest/metadata; the response substitutes version 2 or changes the bound digest/metadata.",
+      "when": "Validate identity and metadata bindings against the committed receipt.",
+      "then": "Substituted version/digest or bound metadata fails. No claim that unbound metadata is authentic.",
+      "expected": {
+        "integrity": "failed",
+        "historyCompleteness": "not-evaluated",
+        "contentRelease": "deny",
+        "accessEvent": "required-before-release"
+      },
+      "proves": "Acceptance obligation: Substituted version/digest or bound metadata fails.",
+      "doesNotProve": "No claim that unbound metadata is authentic."
+    },
+    {
+      "id": "IEC-004",
+      "category": "event-tamper",
+      "title": "Altered committed actor/action/version/time fails",
+      "prdRefs": [
+        "FR-005",
+        "FR-010",
+        "FR-012",
+        "FR-013",
+        "NFR-03",
+        "NFR-04",
+        "NFR-05"
+      ],
+      "given": "An independently retained checkpoint commits event E7 for alice previewing doc-A version 1 at recorded time T; the supplied record changes actor, action, version or time.",
+      "when": "Validate the event fields against the witnessed commitment.",
+      "then": "Altered committed actor/action/version/time fails. No independent proof that the recorded actor or timestamp reflects physical reality.",
+      "expected": {
+        "integrity": "failed",
+        "historyCompleteness": "not-evaluated",
+        "contentRelease": "not-applicable",
+        "accessEvent": "not-applicable"
+      },
+      "proves": "Acceptance obligation: Altered committed actor/action/version/time fails.",
+      "doesNotProve": "No independent proof that the recorded actor or timestamp reflects physical reality."
+    },
+    {
+      "id": "IEC-005",
+      "category": "rollback",
+      "title": "Claimed current ledger behind a retained trusted state is rejected",
+      "prdRefs": [
+        "FR-005",
+        "FR-010",
+        "FR-012",
+        "FR-013",
+        "NFR-03",
+        "NFR-04",
+        "NFR-05"
+      ],
+      "given": "The auditor retains validated ledger-A checkpoint 40; the server claims checkpoint 30 is the current state.",
+      "when": "Compare the claimed current state to the retained state without resetting trust.",
+      "then": "Claimed current ledger behind a retained trusted state is rejected. No detection of a freeze at the newest already-held state without another observation.",
+      "expected": {
+        "integrity": "failed",
+        "historyCompleteness": "not-evaluated",
+        "contentRelease": "not-applicable",
+        "accessEvent": "not-applicable"
+      },
+      "proves": "Acceptance obligation: Claimed current ledger behind a retained trusted state is rejected.",
+      "doesNotProve": "No detection of a freeze at the newest already-held state without another observation."
+    },
+    {
+      "id": "IEC-006",
+      "category": "split-view",
+      "title": "Conflicting history against an independently held reference fails; unseen forks are not claimed detectable",
+      "prdRefs": [
+        "FR-005",
+        "FR-010",
+        "FR-012",
+        "FR-013",
+        "NFR-03",
+        "NFR-04",
+        "NFR-05"
+      ],
+      "given": "The auditor independently retains ledger-A checkpoint 40; the operator supplies a conflicting state/proof at the same ledger position.",
+      "when": "Check consistency against the retained independent reference.",
+      "then": "Conflicting history against an independently held reference fails; unseen forks are not claimed detectable. No universal detection of a fork never compared to an independent witness.",
+      "expected": {
+        "integrity": "failed",
+        "historyCompleteness": "not-evaluated",
+        "contentRelease": "not-applicable",
+        "accessEvent": "not-applicable"
+      },
+      "proves": "Acceptance obligation: Conflicting history against an independently held reference fails; unseen forks are not claimed detectable.",
+      "doesNotProve": "No universal detection of a fork never compared to an independent witness."
+    },
+    {
+      "id": "IEC-007",
+      "category": "missing-trust",
+      "title": "Missing/lost/compromised reference or server-only first-use state is unverifiable",
+      "prdRefs": [
+        "FR-005",
+        "FR-010",
+        "FR-012",
+        "FR-013",
+        "NFR-03",
+        "NFR-04",
+        "NFR-05"
+      ],
+      "given": "The auditor has no usable trusted reference because it was never enrolled, lost or compromised; only the operator offers a replacement checkpoint.",
+      "when": "Attempt independent verification without silently enrolling the server-supplied state.",
+      "then": "Missing/lost/compromised reference or server-only first-use state is unverifiable. No safe automatic trust reset or first-use trust derived solely from the adversary.",
+      "expected": {
+        "integrity": "unverifiable",
+        "historyCompleteness": "not-evaluated",
+        "contentRelease": "deny",
+        "accessEvent": "required-before-release"
+      },
+      "proves": "Acceptance obligation: Missing/lost/compromised reference or server-only first-use state is unverifiable.",
+      "doesNotProve": "No safe automatic trust reset or first-use trust derived solely from the adversary."
+    },
+    {
+      "id": "IEC-008",
+      "category": "unavailable-proof",
+      "title": "Missing, unavailable or unsupported proof is unverifiable and denies release",
+      "prdRefs": [
+        "FR-005",
+        "FR-010",
+        "FR-012",
+        "FR-013",
+        "NFR-03",
+        "NFR-04",
+        "NFR-05"
+      ],
+      "given": "An authorized reader requests doc-A version 1; required evidence is absent, unreachable or encoded in an unsupported proof format.",
+      "when": "Attempt to verify before delivering any content.",
+      "then": "Missing, unavailable or unsupported proof is unverifiable and denies release. No positive integrity result from absence of evidence.",
+      "expected": {
+        "integrity": "unverifiable",
+        "historyCompleteness": "not-evaluated",
+        "contentRelease": "deny",
+        "accessEvent": "required-before-release"
+      },
+      "proves": "Acceptance obligation: Missing, unavailable or unsupported proof is unverifiable and denies release.",
+      "doesNotProve": "No positive integrity result from absence of evidence."
+    },
+    {
+      "id": "IEC-009",
+      "category": "unauthorized",
+      "title": "Wrong account/document/version/action permission denies access regardless of proof validity",
+      "prdRefs": [
+        "FR-005",
+        "FR-010",
+        "FR-012",
+        "FR-013",
+        "NFR-03",
+        "NFR-04",
+        "NFR-05"
+      ],
+      "given": "An identity lacks the required account, doc-A/version or action grant; document integrity evidence itself is valid.",
+      "when": "Run authorization before delivering content, including role-only and history/download-grant variants.",
+      "then": "Wrong account/document/version/action permission denies access regardless of proof validity. No document access override from Auditor or Administrator roles.",
+      "expected": {
+        "integrity": "verified",
+        "historyCompleteness": "not-evaluated",
+        "contentRelease": "deny",
+        "accessEvent": "not-required"
+      },
+      "proves": "Acceptance obligation: Wrong account/document/version/action permission denies access regardless of proof validity.",
+      "doesNotProve": "No document access override from Auditor or Administrator roles."
+    },
+    {
+      "id": "IEC-010",
+      "category": "recording-failure",
+      "title": "Failed or indeterminate durable access-event recording denies release",
+      "prdRefs": [
+        "FR-005",
+        "FR-010",
+        "FR-012",
+        "FR-013",
+        "NFR-03",
+        "NFR-04",
+        "NFR-05"
+      ],
+      "given": "Permission and integrity for doc-A version 1 pass; audit storage returns an error or an indeterminate commit result.",
+      "when": "Attempt release after the failed or unknown event write.",
+      "then": "Failed or indeterminate durable access-event recording denies release. An event requirement is not proof that the event actually committed.",
+      "expected": {
+        "integrity": "verified",
+        "historyCompleteness": "not-evaluated",
+        "contentRelease": "deny",
+        "accessEvent": "required-before-release"
+      },
+      "proves": "Acceptance obligation: Failed or indeterminate durable access-event recording denies release.",
+      "doesNotProve": "An event requirement is not proof that the event actually committed."
+    },
+    {
+      "id": "IEC-011",
+      "category": "delivery-failure",
+      "title": "Event committed but transfer fails; no claim of receipt or reading, no event erasure",
+      "prdRefs": [
+        "FR-005",
+        "FR-010",
+        "FR-012",
+        "FR-013",
+        "NFR-03",
+        "NFR-04",
+        "NFR-05"
+      ],
+      "given": "All release gates pass and event E8 is durably committed for doc-A version 1; the subsequent connection fails before the full response arrives.",
+      "when": "Inspect E8 and the failed transport outcome.",
+      "then": "Event committed but transfer fails; no claim of receipt or reading, no event erasure. No proof of receipt or reading; the pre-release record must not be erased.",
+      "expected": {
+        "integrity": "verified",
+        "historyCompleteness": "not-evaluated",
+        "contentRelease": "allow",
+        "accessEvent": "required-before-release"
+      },
+      "proves": "Acceptance obligation: Event committed but transfer fails; no claim of receipt or reading, no event erasure.",
+      "doesNotProve": "No proof of receipt or reading; the pre-release record must not be erased."
+    },
+    {
+      "id": "IEC-012",
+      "category": "omission",
+      "title": "Valid individual events with omitted matching records, an unproved empty result or a page-boundary gap cannot establish history completeness; server counts alone do not repair coverage",
+      "prdRefs": [
+        "FR-005",
+        "FR-010",
+        "FR-012",
+        "FR-013",
+        "NFR-03",
+        "NFR-04",
+        "NFR-05"
+      ],
+      "given": "An authorized report for ledger-A/doc-A over transactions (10,40] has valid proofs for selected events, but matching events may be omitted, an empty result is unproved, or pagination has a gap.",
+      "when": "Attempt to label the selected events a complete history.",
+      "then": "Valid individual events with omitted matching records, an unproved empty result or a page-boundary gap cannot establish history completeness; server counts alone do not repair coverage. No report completeness from counts, lists or individual inclusion proofs alone.",
+      "expected": {
+        "integrity": "verified",
+        "historyCompleteness": "unverifiable",
+        "contentRelease": "not-applicable",
+        "accessEvent": "not-applicable"
+      },
+      "proves": "Acceptance obligation: Valid individual events with omitted matching records, an unproved empty result or a page-boundary gap cannot establish history completeness; server counts alone do not repair coverage.",
+      "doesNotProve": "No report completeness from counts, lists or individual inclusion proofs alone."
+    },
+    {
+      "id": "IEC-013",
+      "category": "authorized-revision",
+      "title": "Legitimate new version preserves old evidence; it is not classified as tampering",
+      "prdRefs": [
+        "FR-005",
+        "FR-010",
+        "FR-012",
+        "FR-013",
+        "NFR-03",
+        "NFR-04",
+        "NFR-05"
+      ],
+      "given": "Owner alice grants bob revision-upload access; bob confirms doc-A version 2 and its commit extends validated history without changing version 1.",
+      "when": "Verify the new commitment and retain the old version receipt.",
+      "then": "Legitimate new version preserves old evidence; it is not classified as tampering. No automatic historical access for recipients lacking that separate grant.",
+      "expected": {
+        "integrity": "verified",
+        "historyCompleteness": "not-evaluated",
+        "contentRelease": "not-applicable",
+        "accessEvent": "not-applicable"
+      },
+      "proves": "Acceptance obligation: Legitimate new version preserves old evidence; it is not classified as tampering.",
+      "doesNotProve": "No automatic historical access for recipients lacking that separate grant."
+    },
+    {
+      "id": "IEC-014",
+      "category": "historical-version",
+      "title": "Authorized past version verifies at its stated bound without being mistaken for ledger rollback",
+      "prdRefs": [
+        "FR-005",
+        "FR-010",
+        "FR-012",
+        "FR-013",
+        "NFR-03",
+        "NFR-04",
+        "NFR-05"
+      ],
+      "given": "A reader has historical access to doc-A version 1 committed at transaction 12; current trusted ledger-A state is 40 and consistency/inclusion evidence validates the historical content.",
+      "when": "Verify the requested old version at its declared bound while retaining current checkpoint 40.",
+      "then": "Authorized past version verifies at its stated bound without being mistaken for ledger rollback. An old document version is not a regressed current ledger state.",
+      "expected": {
+        "integrity": "verified",
+        "historyCompleteness": "not-evaluated",
+        "contentRelease": "allow",
+        "accessEvent": "required-before-release"
+      },
+      "proves": "Acceptance obligation: Authorized past version verifies at its stated bound without being mistaken for ledger rollback.",
+      "doesNotProve": "An old document version is not a regressed current ledger state."
+    },
+    {
+      "id": "IEC-015",
+      "category": "scope-substitution",
+      "title": "Cross-ledger or different-document receipt/event substitution is rejected",
+      "prdRefs": [
+        "FR-005",
+        "FR-010",
+        "FR-012",
+        "FR-013",
+        "NFR-03",
+        "NFR-04",
+        "NFR-05"
+      ],
+      "given": "A verifier requests ledger-A/doc-A version 1; otherwise valid evidence instead binds ledger-B or doc-B.",
+      "when": "Compare requested scope with the evidence-bound identities.",
+      "then": "Cross-ledger or different-document receipt/event substitution is rejected. Valid cryptography for another scope is not verification of the requested scope.",
+      "expected": {
+        "integrity": "failed",
+        "historyCompleteness": "not-evaluated",
+        "contentRelease": "not-applicable",
+        "accessEvent": "not-applicable"
+      },
+      "proves": "Acceptance obligation: Cross-ledger or different-document receipt/event substitution is rejected.",
+      "doesNotProve": "Valid cryptography for another scope is not verification of the requested scope."
+    },
+    {
+      "id": "IEC-016",
+      "category": "stale-or-retried-access",
+      "title": "Recheck changed grants/targets; retries cannot bypass gates or fabricate confirmed deliveries",
+      "prdRefs": [
+        "FR-005",
+        "FR-010",
+        "FR-012",
+        "FR-013",
+        "NFR-03",
+        "NFR-04",
+        "NFR-05"
+      ],
+      "given": "Alice was permitted to preview doc-A version 1 but the grant is revoked before release, or a retry changes the target to an ungranted version/action.",
+      "when": "Re-evaluate the relevant grant/target before delivery; process a retry without inventing confirmed receipt.",
+      "then": "Recheck changed grants/targets; retries cannot bypass gates or fabricate confirmed deliveries. No bypass through cached grants, changed targets or retries.",
+      "expected": {
+        "integrity": "verified",
+        "historyCompleteness": "not-evaluated",
+        "contentRelease": "deny",
+        "accessEvent": "required-before-release"
+      },
+      "proves": "Acceptance obligation: Recheck changed grants/targets; retries cannot bypass gates or fabricate confirmed deliveries.",
+      "doesNotProve": "No bypass through cached grants, changed targets or retries."
+    },
+    {
+      "id": "IEC-017",
+      "category": "bounded-completeness",
+      "title": "Coverage binds an authorized-scope predicate and explicit ledger interval to a trusted checkpoint, accounting for all matching records exactly once, including empty/page-boundary cases; supports only that interval, not all real-world access",
+      "prdRefs": [
+        "FR-005",
+        "FR-010",
+        "FR-012",
+        "FR-013",
+        "NFR-03",
+        "NFR-04",
+        "NFR-05"
+      ],
+      "given": "The auditor has trusted ledger-A checkpoint 40 and checkable predicate doc=doc-A over (10,40]; coverage establishes all committed matching records exactly once, including empty results and page boundaries without leaking out-of-scope data.",
+      "when": "Check scope, edge interpretation, exact coverage and checkpoint binding across every page.",
+      "then": "Coverage binds an authorized-scope predicate and explicit ledger interval to a trusted checkpoint, accounting for all matching records exactly once, including empty/page-boundary cases; supports only that interval, not all real-world access. No completeness outside (10,40], accurate wall-clock assertion, or detection of never-recorded activity.",
+      "expected": {
+        "integrity": "verified",
+        "historyCompleteness": "verified",
+        "contentRelease": "not-applicable",
+        "accessEvent": "not-applicable"
+      },
+      "proves": "Acceptance obligation: Coverage binds an authorized-scope predicate and explicit ledger interval to a trusted checkpoint, accounting for all matching records exactly once, including empty/page-boundary cases; supports only that interval, not all real-world access.",
+      "doesNotProve": "No completeness outside (10,40], accurate wall-clock assertion, or detection of never-recorded activity."
+    },
+    {
+      "id": "IEC-018",
+      "category": "frozen-evidence",
+      "title": "Previously valid evidence with no newer witness supports only its historical bound, not freshness",
+      "prdRefs": [
+        "FR-005",
+        "FR-010",
+        "FR-012",
+        "FR-013",
+        "NFR-03",
+        "NFR-04",
+        "NFR-05"
+      ],
+      "given": "An operator supplies evidence valid at auditor-held checkpoint 40 but no independently witnessed newer state; it claims this is the latest complete real-world history.",
+      "when": "Assess the historical bound separately from the latest/freshness claim.",
+      "then": "Previously valid evidence with no newer witness supports only its historical bound, not freshness. No proof of freshness, absence of later activity or globally complete history.",
+      "expected": {
+        "integrity": "verified",
+        "historyCompleteness": "unverifiable",
+        "contentRelease": "not-applicable",
+        "accessEvent": "not-applicable"
+      },
+      "proves": "Acceptance obligation: Previously valid evidence with no newer witness supports only its historical bound, not freshness.",
+      "doesNotProve": "No proof of freshness, absence of later activity or globally complete history."
+    }
+  ]
+}

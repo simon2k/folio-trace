@@ -1,7 +1,7 @@
 ---
 change_id: integrity-evidence-contract
 title: Define independent integrity evidence and denial checks
-status: plan_reviewed
+status: implementing
 created: 2026-12-06
 updated: 2026-12-06
 archived_at: null
@@ -30,9 +30,11 @@ Preflight: clean tree and index at entry; target absent from active/archive fold
 | jira_start | Jira In Progress | skipped | No ticket supplied |
 | plan | Plan and brief | complete | Plan/brief saved; structural and coverage checks passed |
 | plan_review | Plan review | complete | Current report SOUND, pass 2/3; both findings fixed; plan/brief fingerprints and structural validation recorded |
-| implementation | Development | pending | Deferred by plan-only scope; next future execution row 1.1 |
+| implementation | Development | in_progress | Authorized F-01 implementation; executing Phase 1 |
 | implementation_review | Implementation review | pending | Deferred by plan-only scope |
 | publication | Push and PR | pending | No remote configured; outside this run |
 | jira_complete | Jira summary and eligible status | skipped | No ticket supplied |
 | manual | Human verification | pending | Final contract acceptance has not occurred |
 | finalization | Final metadata and push | pending | Future authorized implementation lifecycle |
+
+Implementation authorization: user explicitly selected “Implement integrity-evidence-contract (Recommended)” on 2026-12-06, superseding the earlier planning-only restriction for F-01 only. No remote is configured; publication remains pending.
