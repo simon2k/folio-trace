@@ -1,0 +1,38 @@
+---
+change_id: integrity-evidence-contract
+title: Define independent integrity evidence and denial checks
+status: new
+created: 2026-12-06
+updated: 2026-12-06
+archived_at: null
+---
+
+## Notes
+
+Original request: `/10x-plan integrity-evidence-contract`
+
+Roadmap scope: F-01, minimum evidence and negative-test contract; no complete storage or identity layer.
+
+Base branch: `main`. Starting commit: `aa8b587d31bebf8d8573cd5ec252048ab8fb639e`.
+Dedicated branch: `codex/integrity-evidence-contract` (host-required prefix).
+
+Restrictions: planning and plan review only; implementation remains explicitly deferred. Local artifact commits are part of the selected planning workflow. No Jira ticket was supplied; omit ticket footer as previously directed. No remote is configured; publication is unavailable, not completed, and not requested in this run.
+
+User decision (2026-12-06): “Include privileged-operator tampering with independent auditor-held evidence (Recommended)”. Cover conflicting alteration/rollback of previously witnessed history using evidence outside the operator's control. Do not promise detection of every unrecorded access or prevention of copying by a compromised server. This refines FR-005/FR-013, not a new unrelated capability.
+
+Preflight: clean tree and index at entry; target absent from active/archive folders. Existing application scripts are build and typecheck, with no test runner script. No repository AGENTS.md or lessons.md found. The Node version pin is 24.14.0. No application changes or new contract implementation are authorized by this planning run.
+
+## Workflow stages
+
+| Stage ID | Stage | State | Evidence / next action |
+|---|---|---|---|
+| setup | Setup and preflight | complete | Identity, dedicated branch and base verified |
+| jira_start | Jira In Progress | skipped | No ticket supplied |
+| plan | Plan and brief | in_progress | Write and validate the scoped artifacts |
+| plan_review | Plan review | pending | Review current plan; preserve plan-only restriction |
+| implementation | Development | pending | Deferred by plan-only scope |
+| implementation_review | Implementation review | pending | Deferred by plan-only scope |
+| publication | Push and PR | pending | No remote configured; outside this run |
+| jira_complete | Jira summary and eligible status | skipped | No ticket supplied |
+| manual | Human verification | pending | Final contract acceptance has not occurred |
+| finalization | Final metadata and push | pending | Future authorized implementation lifecycle |
