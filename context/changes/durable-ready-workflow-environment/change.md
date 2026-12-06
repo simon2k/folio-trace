@@ -29,7 +29,7 @@ Dependency: F-01 contract/tooling is present and its saved full implementation r
 | plan | Plan and brief | complete | Plan/brief saved; paths, scope and Phase–Progress mapping validated |
 | plan_review | Plan review | complete | SOUND pass 2/3; three findings fixed; current fingerprints and validation in reviews/plan-review.md |
 | implementation | Development | complete | Phases 1–3 local automated criteria verified; full cross-phase review is next |
-| implementation_review | Implementation review | in_progress | Required full cross-phase review; local final gate passed, remote CI still unobserved |
+| implementation_review | Implementation review | in_progress | Pass1/3 NEEDS ATTENTION; four bounded coverage/evidence/anchor/deadline fixes follow; remote CI unobserved |
 | publication | Push and PR | blocked | Invalid GitHub API authentication; SSH main/base now verified, feature not yet pushed |
 | jira_complete | Jira summary and eligible status | skipped | No ticket supplied |
 | manual | Human verification | pending | Follow review/publication; no automatic confirmation |

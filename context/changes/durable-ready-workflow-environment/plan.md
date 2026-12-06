@@ -179,10 +179,10 @@ Official sources checked 2026-12-06 (version-specific source takes precedence ov
 
 #### Automated
 
-- [x] 3.1 `docker compose --profile tools run --rm ledger-tools test` and `node --test scripts/workflow-environment.test.mjs` pass proof/checkpoint failure and safe orchestration tests.
-- [x] 3.2 `node scripts/verify-workflow-environment.mjs durability` proves acknowledged fixture bytes, transaction bindings and cryptographic verification survive restart, forced stop/container recreation and cold backup/restore with the previously retained verifier state.
-- [x] 3.3 `node scripts/verify-workflow-environment.mjs upgrade` proves the isolated pinned 1.12.1-to-1.12.2 rehearsal retains existing history/proofs and permits a new verified append; failed verification exits nonzero without resetting trust or touching developer volumes.
-- [x] 3.4 `node scripts/verify-workflow-environment.mjs all` plus `npm --prefix server test`, both application typechecks/builds, `node --test scripts/verify-integrity-contract.test.mjs` and `node scripts/verify-integrity-contract.mjs` pass on final inputs; local instructions and the checks-only CI workflow invoke the same gates.
+- [x] 3.1 `docker compose --profile tools run --rm ledger-tools test` and `node --test scripts/workflow-environment.test.mjs` pass proof/checkpoint failure and safe orchestration tests. — 511b02d
+- [x] 3.2 `node scripts/verify-workflow-environment.mjs durability` proves acknowledged fixture bytes, transaction bindings and cryptographic verification survive restart, forced stop/container recreation and cold backup/restore with the previously retained verifier state. — 511b02d
+- [x] 3.3 `node scripts/verify-workflow-environment.mjs upgrade` proves the isolated pinned 1.12.1-to-1.12.2 rehearsal retains existing history/proofs and permits a new verified append; failed verification exits nonzero without resetting trust or touching developer volumes. — 511b02d
+- [x] 3.4 `node scripts/verify-workflow-environment.mjs all` plus `npm --prefix server test`, both application typechecks/builds, `node --test scripts/verify-integrity-contract.test.mjs` and `node scripts/verify-integrity-contract.mjs` pass on final inputs; local instructions and the checks-only CI workflow invoke the same gates. — 511b02d
 
 ### Phase 4: Implementation Review and Publication
 
