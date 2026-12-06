@@ -1,7 +1,7 @@
 ---
 change_id: durable-ready-workflow-environment
 title: Make the first protected workflow safely runnable
-status: planned
+status: plan_reviewed
 created: 2026-12-06
 updated: 2026-12-06
 archived_at: null
@@ -27,7 +27,7 @@ Dependency: F-01 contract/tooling is present and its saved full implementation r
 | setup | Setup and preflight | complete | Repository, dedicated branch, identity and base verified |
 | jira_start | Jira In Progress | skipped | No ticket supplied |
 | plan | Plan and brief | complete | Plan/brief saved; paths, scope and Phase–Progress mapping validated |
-| plan_review | Plan review | pending | Save current SOUND review |
+| plan_review | Plan review | in_progress | Pass 1 REVISE: three scoped wiring/completeness fixes in reviews/plan-review.md |
 | implementation | Development | pending | F-01 prerequisite not yet complete |
 | implementation_review | Implementation review | pending | Follow development and final checks |
 | publication | Push and PR | blocked | Invalid GitHub authentication; remote base unverified |
