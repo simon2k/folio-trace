@@ -8,7 +8,7 @@ F-02 makes the first protected workflow safely runnable: a reproducible local en
 
 ## Starting Point
 
-The repository has a working React Router/React TypeScript starter and the F-01 evidence contract/checker, but no Nest API, ledger connection or Compose environment. The frontend is currently SSR despite the intended eventual SPA. F-01's implementation is reviewed locally; publication and human checks remain pending. Docker daemon access is denied and GitHub authentication is invalid in current preflight.
+The repository has a working React Router/React TypeScript starter and the F-01 evidence contract/checker, but no Nest API, ledger connection or Compose environment. The frontend is currently SSR despite the intended eventual SPA. F-01's implementation is reviewed locally and its three human checks are now explicitly accepted; publication remains pending. Docker daemon access is denied and GitHub authentication is invalid in current preflight.
 
 ## Desired End State
 
@@ -47,7 +47,7 @@ Read configuration/package boundaries first, then admission/diagnostics and thei
 
 ## Prerequisites and Risks
 
-- Before implementation handoff, complete F-01 or obtain explicit permission to use its current contract without claiming its lifecycle is complete. A structured decision has been requested; silence is not permission.
+- F-01 contract acceptance is verified in concurrent commit `d76a9d4`, against unchanged reviewed artifacts. F-02 may proceed; F-01 publication remains an independent unfinished obligation, not waived or marked complete.
 - Docker access, image/package downloads and working GitHub authentication are necessary for the dependent checks/publication. No live success is inferred from configuration tests.
 - Resolve and record exact image digests/platform compatibility during implementation. Preserve immudb license notices; production use/distribution assessment is separate.
 - The narrow REST availability interface uses deprecated but present endpoints; isolate and integration-test the pinned gateway. It is not a proof-verifying product adapter.

@@ -18,7 +18,7 @@ Dedicated branch: `codex/durable-ready-workflow-environment` (host prefix).
 
 Preflight (2026-12-06): tree and index clean at entry; target absent in active/archive folders. Node 24.14.0, npm 11.9.0, Docker Compose 5.7.0 available; Docker daemon access denied in sandbox. GitHub authentication invalid; remote inspection failed on DNS. Origin is `git@github.com:simon2k/folio-trace.git`; remote write permissions and PR base remain unverified. These limitations are not successful runtime/publication evidence. No lessons.md exists.
 
-Dependency: F-01 contract/tooling is present and its saved full implementation review is APPROVED, but F-01 publication and three human verification rows remain unfinished. Planning uses that existing contract without rewriting it or declaring F-01 complete. Resolve this dependency explicitly before F-02 implementation handoff; do not infer acceptance from this planning request.
+Dependency: F-01 contract/tooling is present and its saved full implementation review is APPROVED. During F-02 review, the user stated “I just accepted F1”; concurrent commit `d76a9d4` records explicit acceptance of all three Manual rows 4.1–4.3 against unchanged reviewed `ce7eae4` artifacts. This satisfies the substantive contract prerequisite for F-02. F-01 publication criterion 3.3 remains unfinished and is not waived; its separate acceptance commit is preserved without amendment or inclusion in F-02 artifact commits.
 
 ## Workflow stages
 
@@ -27,8 +27,8 @@ Dependency: F-01 contract/tooling is present and its saved full implementation r
 | setup | Setup and preflight | complete | Repository, dedicated branch, identity and base verified |
 | jira_start | Jira In Progress | skipped | No ticket supplied |
 | plan | Plan and brief | complete | Plan/brief saved; paths, scope and Phase–Progress mapping validated |
-| plan_review | Plan review | in_progress | Pass 1 REVISE: three scoped wiring/completeness fixes in reviews/plan-review.md |
-| implementation | Development | pending | F-01 prerequisite not yet complete |
+| plan_review | Plan review | complete | SOUND pass 2/3; three findings fixed; current fingerprints and validation in reviews/plan-review.md |
+| implementation | Development | pending | F-01 contract acceptance verified; next required step 1.1 |
 | implementation_review | Implementation review | pending | Follow development and final checks |
 | publication | Push and PR | blocked | Invalid GitHub authentication; remote base unverified |
 | jira_complete | Jira summary and eligible status | skipped | No ticket supplied |
