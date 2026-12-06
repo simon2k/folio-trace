@@ -339,8 +339,8 @@
         "NFR-04",
         "NFR-05"
       ],
-      "given": "A reader has historical access to doc-A version 1 committed at transaction 12; current trusted ledger-A state is 40 and consistency/inclusion evidence validates the historical content.",
-      "when": "Verify the requested old version at its declared bound while retaining current checkpoint 40.",
+      "given": "Approved reader alice currently has read/preview and historical access for doc-A version 1 committed at transaction 12; current trusted ledger-A state is 40 and consistency/inclusion evidence validates the historical content.",
+      "when": "Authorize that exact historical version/preview action, verify its declared historical bound while retaining current checkpoint 40, and successfully commit its durable mandatory access event before releasing any bytes.",
       "then": "Authorized past version verifies at its stated bound without being mistaken for ledger rollback. An old document version is not a regressed current ledger state.",
       "expected": {
         "integrity": "verified",

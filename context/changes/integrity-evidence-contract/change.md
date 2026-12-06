@@ -31,7 +31,7 @@ Preflight: clean tree and index at entry; target absent from active/archive fold
 | plan | Plan and brief | complete | Plan/brief saved; structural and coverage checks passed |
 | plan_review | Plan review | complete | Current report SOUND, pass 2/3; both findings fixed; plan/brief fingerprints and structural validation recorded |
 | implementation | Development | complete | Phases 1–2 verified; 68 Node tests pass; review next |
-| implementation_review | Implementation review | in_progress | Full cross-phase automatic review requested |
+| implementation_review | Implementation review | complete | Full phases 1–2 review APPROVED; IEC-014 clarified; 70 tests and final checker/JSON/whitespace checks pass |
 | publication | Push and PR | pending | No remote configured; outside this run |
 | jira_complete | Jira summary and eligible status | skipped | No ticket supplied |
 | manual | Human verification | pending | Final contract acceptance has not occurred |
@@ -42,3 +42,5 @@ Implementation authorization: user explicitly selected “Implement integrity-ev
 Development evidence: JSON parse and specification checker pass; 68/68 tests pass with Node 24.14.0 using approved escalation for subprocess isolation. Sandboxed isolated worker exited without diagnostics; non-isolated diagnosis exposed inherited NODE_TEST_CONTEXT in child CLIs, now stripped in test child environments. No runtime security is proven. Whitespace checks and scoped diff inventory passed.
 
 Review evidence (pass 1): full cross-phase development review saved in reviews/impl-review.md; one bounded IEC-014 precondition clarification queued for automatic correction. Initial 68 tests, checker, JSON and whitespace checks passed; no runtime security claim.
+
+Final review evidence (pass 2): APPROVED, F1 fixed with explicit historical-preview authorization and successful durable pre-release recording; two focused gate mutations added, 70/70 tests passed on final fingerprinted inputs. Progress 3.1–3.2 complete; 3.3 and 4.1–4.3 remain pending. No runtime application security or human approval inferred.

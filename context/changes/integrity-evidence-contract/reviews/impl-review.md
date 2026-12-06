@@ -5,10 +5,10 @@
 - **Plan**: context/changes/integrity-evidence-contract/plan.md
 - **Scope**: Full cross-phase review of development phases 1–2; phase 3 review/final checks inspected, publication and phase 4 manual checks pending.
 - **Date**: 2026-12-06
-- **Review passes**: 1/3, cumulative for this cycle
-- **Stop reason**: None — bounded in-scope fix follows
-- **Verdict**: APPROVED with one minor warning, pending its automatic correction
-- **Findings**: 0 critical, 1 warning, 0 observations
+- **Review passes**: 2/3, cumulative for this cycle
+- **Stop reason**: None — all actionable in-scope findings resolved; stopped early after pass 2
+- **Verdict**: APPROVED
+- **Findings**: 0 unresolved; 1 warning fixed, 0 critical, 0 observations
 - **Reviewed base/head**: aa8b587d31bebf8d8573cd5ec252048ab8fb639e / 21cb14d (clean tree at review entry)
 - **Authorization**: Explicit F-01 implementation approval supersedes historic planning-only prose; no full application, Jira or publication mutations.
 
@@ -16,7 +16,7 @@
 
 | Dimension | Verdict |
 |---|---|
-| Plan Adherence | WARNING — F1 |
+| Plan Adherence | PASS — F1 fixed |
 | Scope Discipline | PASS |
 | Safety & Quality | PASS |
 | Architecture | PASS |
@@ -33,7 +33,7 @@
 - **Location**: context/foundation/integrity-evidence-scenarios.json:342–349 (IEC-014)
 - **Detail**: Historical permission and valid evidence are stated, but the expected allowed release has no explicit successful durable pre-release event or exact preview-action authorization. Unlike IEC-001/011, its setup/action leaves the third gate unstated. A required-before-release field is an obligation, not successful recording, as IEC-010 explains.
 - **Fix**: State current exact-target preview authorization plus historical permission and successful durable event commit before release; preserve historical-bound-versus-current-rollback purpose.
-- **Decision**: PENDING
+- **Decision**: FIXED — clarified current exact-version historical preview authorization and successful durable access-event commit before release. Two IEC-014-specific mutation tests preserve structural integrity/recording gates. Prose adequacy was re-reviewed, not inferred from checker success.
 
 ## Evidence and scope
 
@@ -52,8 +52,8 @@ Run now in /home/simon/projects/immudb-docs, Node v24.14.0 matching .tool-versio
 | 2.1 | node scripts/verify-integrity-contract.mjs | exit 0; explicitly says specification, not runtime security verification |
 | 2.2 | node --test scripts/verify-integrity-contract.test.mjs | exit 0; 68 passed, 0 failed/skipped; approved escalation for Node worker/subprocess isolation |
 | 2.3 | git diff --stat aa8b587...HEAD | eight paths, all four deliverables or attributable change metadata; 1036 insertions before review report |
-| 3.1 | This full review plus bounded fix loop | report saved before fix; final disposition follows |
-| 3.2 | Final checker/test rerun | pending F1 correction |
+| 3.1 | This full review plus bounded fix loop | report committed at 86ba869 before fix; F1 fixed and affected contract/catalogue/checker/tests re-reviewed, no further findings |
+| 3.2 | Final checker/test rerun | fresh final-input JSON parse, checker, 70/70 tests (0 failed/skipped) and whitespace checks all exit 0; approved isolation escalation |
 | 3.3 | git remote -v | empty; publication unavailable, not passed |
 | 4.1–4.3 | Progress inspection | all unchecked; no human confirmation inferred |
 
@@ -87,3 +87,18 @@ Manual reproduction is contract-only: read trust boundaries and IEC-001/002/005/
 ## Workflow refinement
 
 No supported workflow defect identified. F1 is a product-specification omission; prior Node sandbox isolation and inherited child-test environment diagnoses are environment/test causes, not evidence to change shared skills. No rules, lessons or refinement register created. Optional external trace was not updated by this reviewer (outside writable roots); implementation owner retains its established trace identity.
+
+## Final re-review evidence (pass 2)
+
+Final substantive inputs are 86ba869 plus the bounded IEC-014 catalogue clarification and two regression tests committed with this finalized report. No contract/checker implementation, dependency, configuration or environment changes. Re-read all allowed-release cases IEC-001/011/014 against the access contract; IEC-014 now explicitly establishes all gates without treating historical content as current-state rollback. Rechecked affected checker rules and tests; no new findings. New tests assert IEC-014 cannot allow unverifiable integrity or omit its mandatory event requirement; they do not prove actual recording or validate natural-language truth.
+
+Fresh final-scope verification in /home/simon/projects/immudb-docs with Node v24.14.0: exact phase 1 JSON command exit 0; node scripts/verify-integrity-contract.mjs exit 0; node --test scripts/verify-integrity-contract.test.mjs exit 0, 70 passed/0 failed/0 skipped (approved escalation); git diff --check exit 0. Branch inventory remains only the four deliverables and attributable metadata, now including this review. Metadata-only commits after these hashes do not change verified behavior. No required local automated check remains unrun. Publication 3.3 and manual 4.1–4.3 remain pending; status stays implementing.
+
+Final SHA-256 (source/tests and catalogue, including this review fix):
+
+- context/foundation/integrity-evidence-contract.md: deb101d9a4011fbc0517152912919633369f913024fad6e1d825130956ca6842
+- context/foundation/integrity-evidence-scenarios.json: f2d49e5bee2d0cf929845d4c9f2c3a673948b52b28273bf764db46c9ad11a4ed
+- scripts/verify-integrity-contract.mjs: 190d815bdeb5dcd8b81b419a5f36a864c4d5629522a0b1e113a0479aedcb32fa
+- scripts/verify-integrity-contract.test.mjs: d2efe0af468dc055020340a5642d6668ba590f21b62bb9481d1f162b52c5e70a
+
+Report-only review commit: 86ba869. The closing fix/report commit is recoverable from Git history; its SHA is handed to the implementation owner for batched Progress write-back, never self-referenced recursively.

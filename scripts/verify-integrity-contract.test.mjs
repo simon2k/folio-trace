@@ -34,6 +34,7 @@ for (const ref of catalogue.scenarios[0].prdRefs) rejects(`missing coverage ${re
 for (const integrity of ['failed', 'unverifiable']) rejects(`release with ${integrity}`, d => d.scenarios[0].expected.integrity = integrity, 'allowed release requires');
 rejects('release without required recording', d => d.scenarios[0].expected.accessEvent = 'not-required', 'allowed release requires');
 for (const id of ['IEC-009', 'IEC-010']) rejects(`deny invariant ${id}`, d => Object.assign(d.scenarios.find(s => s.id === id).expected, { integrity: 'verified', accessEvent: 'required-before-release', contentRelease: 'allow' }), `${id}: permission/recording failure must deny`);
+for (const mutation of [{ integrity: 'unverifiable' }, { accessEvent: 'not-required' }]) rejects(`historical release retains gate ${JSON.stringify(mutation)}`, d => Object.assign(d.scenarios.find(s => s.id === 'IEC-014').expected, mutation), 'IEC-014: allowed release requires');
 rejects('evidence case delivery', d => d.scenarios[3].expected.contentRelease = 'allow', 'evidence-only');
 rejects('unbounded completeness', d => d.scenarios[0].expected.historyCompleteness = 'verified', 'only bounded coverage');
 for (const heading of [...markdown.matchAll(/^## (.+)$/gm)].map(m => m[0])) test(`missing ${heading}`, () => assert.ok(validateContract(markdown.replace(heading, ''), catalogue).some(m => m.includes('Missing heading'))));
