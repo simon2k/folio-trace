@@ -49,7 +49,7 @@ One independent deep-grounding agent checked source/config claims, caller blast 
 - **Location**: Phase 1, original plan lines 53 and 57
 - **Detail**: The server build context is `server/`, but the plan names only the repository-root `.dockerignore` as excluding local dependencies, output and secrets. Docker reads ignores at each build-context root; root rules do not apply to a nested context. This leaves local server environment files and host dependency/output trees available to the builder and can invalidate clean/reproducible builds. [Docker build-context rules](https://docs.docker.com/build/concepts/context/#filename-and-location) establish this boundary.
 - **Fix**: Add `server/.dockerignore` to the concrete paths and specify exclusions relative to that context. Retain needed source/test inputs for build/test stages while ensuring tests and secrets are absent from the runtime stage; add a dirty-context packaging regression to the existing test plan.
-- **Decision**: PENDING
+- **Decision**: FIXED — `server/.dockerignore` and context-relative exclusions are explicit; source/test build inputs remain available while runtime packaging excludes fixtures. A harmless dirty-context regression is required; structural and brief checks pass.
 
 ### F3 — Verification commands lack explicit test-image entrypoints
 
