@@ -45,6 +45,8 @@ Specify an evidence vocabulary, not a wire schema: document/version identity, ex
 
 Define per-record integrity separately from report completeness. A report needs a declared authorized scope and bounded interval with sufficient coverage evidence; valid proofs for selected events do not prove that none were omitted. Redaction/pagination must preserve provable authorized-scope coverage without exposing others' records. If completeness cannot be demonstrated, do not claim a complete verified history. Never claim knowledge of unrecorded real-world events. Freeze, split-view and post-checkpoint omissions may remain undetectable without new independent observations; report the verified bound, not an unqualified latest/complete claim.
 
+The minimum completeness claim is **all committed records matching a verifier-checkable authorized-scope predicate within an explicitly identified ledger-ordered interval, exactly once**. Name the ledger identity, document/version/event selection, interval edges and their inclusive/exclusive interpretation, and trusted checkpoint anchoring the upper bound. Coverage evidence must bind that scope, both boundaries and the trusted state, account for every matching record, and establish empty results and continuity across pages without silently dropping records during filtering/redaction. A server-asserted count, page list or set of inclusion proofs is insufficient by itself. Timestamp filters describe recorded timestamps, not independently proven wall-clock intervals; post-boundary and never-recorded activity remain outside the claim. If the scope/boundaries or coverage cannot be independently checked, completeness is `unverifiable`. F-01 specifies these evidence obligations; selecting a concrete proof format, privacy-preserving coverage mechanism or verification algorithm remains downstream work, not an asserted immudb query capability.
+
 ### Access ordering and event meaning
 
 For an honest enforcement path, deny any content bytes unless current permission for the version/action, integrity verification and durable audit recording all succeed. Unknown authorization or recording outcomes deny access. Bind verification and the committed event to the exact version/action delivered; a retry or stale grant must not retarget another version. Define the authorization decision point and recheck when the version/action or relevant grant changes before delivery. A historical download needs both history and download grants; an Auditor/Administrator label does not override document scope.
@@ -82,12 +84,12 @@ Required cases and bindings:
 | IEC-009 | unauthorized | Wrong account/document/version/action permission denies access regardless of proof validity |
 | IEC-010 | recording-failure | Failed or indeterminate durable access-event recording denies release |
 | IEC-011 | delivery-failure | Event committed but transfer fails; no claim of receipt or reading, no event erasure |
-| IEC-012 | omission | Valid individual events with missing report coverage cannot establish history completeness |
+| IEC-012 | omission | Valid individual events with omitted matching records, an unproved empty result or a page-boundary gap cannot establish history completeness; server counts alone do not repair coverage |
 | IEC-013 | authorized-revision | Legitimate new version preserves old evidence; it is not classified as tampering |
 | IEC-014 | historical-version | Authorized past version verifies at its stated bound without being mistaken for ledger rollback |
 | IEC-015 | scope-substitution | Cross-ledger or different-document receipt/event substitution is rejected |
 | IEC-016 | stale-or-retried-access | Recheck changed grants/targets; retries cannot bypass gates or fabricate confirmed deliveries |
-| IEC-017 | bounded-completeness | Coverage evidence for an authorized bounded interval supports only that interval, not all real-world access |
+| IEC-017 | bounded-completeness | Coverage binds an authorized-scope predicate and explicit ledger interval to a trusted checkpoint, accounting for all matching records exactly once, including empty/page-boundary cases; supports only that interval, not all real-world access |
 | IEC-018 | frozen-evidence | Previously valid evidence with no newer witness supports only its historical bound, not freshness |
 
 Every scenario specifies concrete preconditions, evidence mutation/absence and observable expected result; avoid generic placeholders. Use synthetic identities, no secrets or business documents. Integrity success never overrides denied permission or failed recording. `historyCompleteness: verified` is permitted only with a documented bounded coverage obligation, not just individual inclusion proofs.

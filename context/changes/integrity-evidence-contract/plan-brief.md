@@ -43,6 +43,7 @@ Review order: contract semantics → scenarios → validator/tests. Every future
 
 - A privileged host may copy content or omit activity entirely; independent evidence does not make these actions impossible or universally detectable.
 - Lost references, unseen forks and stale observations cannot be silently upgraded to verified complete/current history.
+- Bounded completeness means every committed matching record exactly once for a checkable authorized scope and explicit ledger interval anchored to trusted state, including empty results and pagination. Counts/inclusion proofs alone do not suffice; recorded timestamps do not prove wall-clock completeness.
 - A historical version is not a ledger rollback; the verification result must identify its trusted bound.
 - The access event records a committed authorized release attempt, not guaranteed delivery or human reading.
 - Checkpoint custody, verifier isolation and coverage evidence must be satisfied by downstream implementations; this change specifies obligations without selecting a service.

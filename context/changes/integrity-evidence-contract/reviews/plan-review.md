@@ -9,7 +9,7 @@
 - **Verdict**: REVISE
 - **Review passes**: 1/3
 - **Stop reason**: None; two bounded specification fixes ready for automatic application
-- **Findings**: 0 critical, 2 warnings, 0 observations; 2 PENDING
+- **Findings**: 0 critical, 2 warnings, 0 observations; 1 FIXED, 1 PENDING
 
 ## Verdicts
 
@@ -44,7 +44,7 @@ Primary references re-opened on 2026-12-06: [verified reads](https://immudb.io/d
 - **Location**: Critical Implementation Details / Evidence claims; Phase 1, IEC-012 and IEC-017
 - **Detail**: The plan requires “sufficient coverage evidence” and a “bounded interval” without defining what is covered, how interval edges are interpreted, or what complete means for empty/paginated results. IEC-017 could consequently label selected valid records complete using an operator-supplied count or timestamp window. This defeats the distinction the Desired End State promises even if every planned structural test passes. The plan already correctly excludes unrecorded real-world events; preserve that limitation rather than broadening the guarantee.
 - **Fix**: Define a verifier-checkable scope predicate and ledger-ordered bound with explicit edge semantics; completeness means every committed matching record in that scope/bound exactly once, including empty/page-boundary cases. Require coverage to bind the query, boundaries and independently trusted state; assertions/counts/inclusion alone are insufficient. State that timestamp filters do not prove wall-clock completeness. Tighten IEC-012/017 while leaving the concrete proof format/algorithm to downstream plans. · Strength: Makes the existing claim falsifiable without adding a service or cryptographic implementation. · Tradeoff: More precise obligations for the future contract author. · Confidence: HIGH — selected-record proofs alone cannot establish omitted-record absence. · Blind spot: No concrete privacy-preserving coverage mechanism is selected or validated by F-01.
-- **Decision**: PENDING
+- **Decision**: FIXED — clarified the minimum completeness claim, interval/scope/anchor bindings, empty/pagination/redaction obligations and timestamp limits; tightened IEC-012/017 and synchronized the brief. Four-phase/eleven-row parity, eighteen stable IDs, all-pending execution state and whitespace checks passed. No concrete proof design or runtime work was added.
 
 ### F2 — Checker can accept permission or recording failures as allowed release
 
