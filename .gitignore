@@ -5,3 +5,10 @@
 # React Router
 /.react-router/
 /build/
+
+# Isolated API and local environment evidence
+/server/node_modules/
+/server/dist/
+.env.*
+!.env.example
+/.workflow-evidence/

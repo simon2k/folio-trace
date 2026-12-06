@@ -1,6 +1,6 @@
 # FolioTrace
 
-FolioTrace is a planned business-document audit application for tracking document versions, access history, and evidence of integrity. The intended users are internal auditors and compliance officers. **This repository is not yet a working audit product:** it currently contains the React Router frontend starter, product plans, and a specification-level integrity-evidence validator. It does not yet contain the planned NestJS backend, immudb integration, authentication, document storage, or verification service.
+FolioTrace is a planned business-document audit application for tracking document versions, access history, and evidence of integrity. The intended users are internal auditors and compliance officers. **This repository is not yet a working audit product:** it currently contains the React Router frontend starter, product plans, and a specification-level integrity-evidence validator. An isolated NestJS environment foundation is being added under `server/`; it does not yet implement authentication, document storage, product access routes, or a verification service.
 
 ## Current stack
 
@@ -34,7 +34,8 @@ There is no repository-wide `test` or `lint` npm script yet.
 - `app/` — current React Router application; routes are declared in `app/routes.ts`.
 - `context/foundation/` — living product requirements, roadmap, stack decisions, and integrity-evidence contract.
 - `context/changes/` — change-scoped plans and verification notes.
-- `scripts/` — integrity-contract validator and tests.
+- `scripts/` — integrity-contract validator/tests and local environment tooling.
+- `server/` — isolated NestJS package; `npm --prefix server ci`, `npm --prefix server test`, and `npm --prefix server run typecheck`. No document routes are implemented.
 - `Dockerfile` — builds and runs the **current frontend scaffold**, not the planned full product.
 
 Start with the [PRD](context/foundation/prd.md) for requirements and guardrails, the [roadmap](context/foundation/roadmap.md) for delivery slices, and the [integrity evidence contract](context/foundation/integrity-evidence-contract.md) for the proposed verification outcomes and acceptance scenarios. In particular, failed or unavailable checks must not be presented as verified; previews and downloads require successful verification and a recordable access event.

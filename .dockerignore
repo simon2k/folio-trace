@@ -1,4 +1,12 @@
+.git
+**/node_modules
+**/dist
 .react-router
 build
-node_modules
+.env
+.env.*
+**/.env
+**/.env.*
+.workflow-evidence
+**/*.log
 README.md

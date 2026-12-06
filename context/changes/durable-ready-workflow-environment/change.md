@@ -1,7 +1,7 @@
 ---
 change_id: durable-ready-workflow-environment
 title: Make the first protected workflow safely runnable
-status: plan_reviewed
+status: implementing
 created: 2026-12-06
 updated: 2026-12-06
 archived_at: null
@@ -28,9 +28,13 @@ Dependency: F-01 contract/tooling is present and its saved full implementation r
 | jira_start | Jira In Progress | skipped | No ticket supplied |
 | plan | Plan and brief | complete | Plan/brief saved; paths, scope and Phase–Progress mapping validated |
 | plan_review | Plan review | complete | SOUND pass 2/3; three findings fixed; current fingerprints and validation in reviews/plan-review.md |
-| implementation | Development | pending | F-01 contract acceptance verified; next required step 1.1 |
+| implementation | Development | in_progress | Step 1.1 verified; provisioning/Compose next (1.2) |
 | implementation_review | Implementation review | pending | Follow development and final checks |
 | publication | Push and PR | blocked | Invalid GitHub authentication; remote base unverified |
 | jira_complete | Jira summary and eligible status | skipped | No ticket supplied |
 | manual | Human verification | pending | Follow review/publication; no automatic confirmation |
 | finalization | Final metadata and push | pending | All required evidence and final push remain pending |
+
+Implementation preflight refresh: elevated read-only Docker access succeeds (daemon 29.9.3). The earlier daemon denial was sandbox-specific, not an unavailable engine. Exact immudb 1.12.2/1.12.1, Node 24.14.0 Alpine and Go 1.25.0 Alpine manifests resolve on the registry; no runtime behavior has yet been verified. GitHub authentication limitation remains unresolved.
+
+Step 1.1 evidence: Node 24.14.0/npm 11.9.0; root and server clean locked installs succeeded, frontend typecheck/build and server typecheck/build passed. Two named server configuration tests and one environment-generation test pass with elevated process isolation. Their initial missing-module failures established RED; no live ledger behavior is claimed. Root package manifest/lock remain unchanged.

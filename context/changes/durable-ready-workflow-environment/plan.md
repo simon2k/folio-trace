@@ -164,7 +164,7 @@ Official sources checked 2026-12-06 (version-specific source takes precedence ov
 
 #### Automated
 
-- [ ] 1.1 Clean installs and isolated builds pass: `npm ci`, `npm --prefix server ci`, `npm run typecheck`, `npm run build`, `npm --prefix server run typecheck` and `npm --prefix server run build`.
+- [x] 1.1 Clean installs and isolated builds pass: `npm ci`, `npm --prefix server ci`, `npm run typecheck`, `npm run build`, `npm --prefix server run typecheck` and `npm --prefix server run build`.
 - [ ] 1.2 Configuration and provisioning tests pass: `node --test scripts/workflow-environment.test.mjs` and `docker compose --profile tools run --rm ledger-tools test`.
 - [ ] 1.3 With generated local credentials, `docker compose config --quiet` and `docker compose up --build -d` succeed; only frontend/API loopback ports are published, ledger data persists in its named volume and the existing frontend responds.
 
