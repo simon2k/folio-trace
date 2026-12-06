@@ -33,7 +33,7 @@ A developer can start the unchanged frontend, a minimal separate Nest API and a 
 
 **Out of scope:** sign-in/roles, product documents/access logs, production auditor custody or completeness proofs, SPA migration, production hosting/backups/deployments and claims that product latency or all security requirements already pass.
 
-Read configuration/package boundaries first, then admission/diagnostics and their negative tests, then the fixture/checkpoint harness. Keep these dependent parts in one PR. The API uses the pinned REST gateway only for availability; the Go tool validates synthetic proofs, not product authorization. Never mount verifier state into the ledger or API. Normal stop/start preserves data; test cleanup is scoped to newly created disposable projects. Existing credentials, volumes and trust references are never silently reset.
+Read configuration/package boundaries first, then admission/diagnostics and their negative tests, then the fixture/checkpoint harness. Keep these dependent parts in one PR. The API uses the pinned REST gateway only for availability; the Go tool validates synthetic proofs, not product authorization. Never mount verifier state into the ledger or API. Normal stop/start preserves data; test cleanup is scoped to newly created disposable projects. Existing credentials, volumes and trust references are never silently reset. Required one-shot provisioning runs in ordinary Compose startup; optional verification tools stay profile-gated.
 
 ## Phases at a Glance
 

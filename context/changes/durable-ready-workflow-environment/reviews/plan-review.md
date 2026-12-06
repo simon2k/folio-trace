@@ -39,7 +39,7 @@ One independent deep-grounding agent checked source/config claims, caller blast 
 - **Location**: Phase 1, original plan lines 55, 59 and 66
 - **Detail**: The plan places the one-shot provisioner behind the tools profile, requires it to complete before API startup, but the acceptance command is plain `docker compose up --build -d`. A profiled service is not enabled by that command. The first run therefore lacks a usable provisioning prerequisite rather than delivering the promised reproducible environment. [Docker profile rules](https://docs.docker.com/compose/how-tos/profiles/) distinguish unprofiled core services from optional tools.
 - **Fix**: Make required provisioning an unprofiled one-shot service; have the API depend on its successful completion, and reserve the tools profile for optional verification commands. Explicitly test default startup ordering and failed provisioning without starting the API.
-- **Decision**: PENDING
+- **Decision**: FIXED — the required provisioner is now unprofiled with a successful-completion dependency; ordinary-start/failure ordering assertions are explicit. Phase/Progress and brief alignment revalidated.
 
 ### F2 — The root Docker ignore file cannot protect the separate server context
 
