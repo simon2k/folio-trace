@@ -103,3 +103,11 @@ no retry or alternate transport was used. GitHub API authentication independentl
 remains invalid. No push, PR/guide publication or CI result is claimed. This does
 not change the local implementation verdict; it leaves publication gates open.
 The host restriction is not evidence of a shared workflow defect.
+
+## Publication resume — explicit export approval
+
+On 2026-12-06 the user selected “Approve branch push” for the exact destination.
+The non-force push succeeded and remote feature HEAD was independently verified as
+`d9a9baad795fcec496e6bc4d0e804023f1efff61`; main remains the recorded base. The earlier
+host approval blocker is resolved. PR/guide publication and remote CI remain pending
+with API authentication unresolved; local review inputs are unchanged.

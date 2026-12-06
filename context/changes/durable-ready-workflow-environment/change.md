@@ -30,7 +30,7 @@ Dependency: F-01 contract/tooling is present and its saved full implementation r
 | plan_review | Plan review | complete | SOUND pass 2/3; three findings fixed; current fingerprints and validation in reviews/plan-review.md |
 | implementation | Development | complete | Phases 1–3 local automated criteria verified; full cross-phase review is next |
 | implementation_review | Implementation review | blocked | Pass2/3 APPROVED local review, four findings fixed; required remote CI still unavailable |
-| publication | Push and PR | blocked | Host denied feature-branch push as unapproved private-source export; explicit destination approval pending. GitHub API token also invalid; no push/PR/CI occurred |
+| publication | Push and PR | blocked | User approved export; branch push verified at d9a9baa. PR/guide and required CI remain pending due to invalid GitHub API authentication |
 | jira_complete | Jira summary and eligible status | skipped | No ticket supplied |
 | manual | Human verification | pending | Follow review/publication; no automatic confirmation |
 | finalization | Final metadata and push | pending | All required evidence and final push remain pending |
@@ -54,3 +54,12 @@ All commits remain local; remote branch/PR/checks and reviewer-guide publication
 remain pending. Stage4.2/4.3 cannot be marked complete. Resume at publication only
 after explicit host/user authorization and valid provider access, reconcile remote
 head/base/PR first, then inspect required CI on the exact new remote head.
+
+Publication resume (2026-12-06): user explicitly selected “Approve branch push” for
+`github.com/simon2k/folio-trace`. Non-force push succeeded; `git ls-remote` verified
+feature-branch HEAD `d9a9baad795fcec496e6bc4d0e804023f1efff61`, with remote main still
+`f4aaa9966b8d82b209ffbb0c20352d2c406391dd`. This supersedes the export-approval blocker
+above, not the independent API-authentication blocker. No PR was created and no CI
+result observed; the checks-only workflow triggers on PRs or main pushes, not this
+feature push. Criteria 4.2/4.3 and Manual 5.1–5.3 remain pending. Only publication
+metadata changed; reviewed runtime inputs are unchanged.

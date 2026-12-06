@@ -25,8 +25,9 @@ upgrade14.775s); server5, environment7, Go6 and F01 70 tests plus both builds/ty
 pass or are explicitly reused on unchanged inputs. Corrupt anchor/proof, lost trust,
 wrong database, stalled response and failed provisioning negatives are covered.
 
-Host approval for private-source export to `github.com/simon2k/folio-trace` is pending;
-the push was rejected before execution. GitHub API authentication is also invalid.
+The user explicitly approved export to `github.com/simon2k/folio-trace`; the branch
+push succeeded and remote HEAD was verified at `d9a9baa`. GitHub API authentication
+remains invalid, blocking PR creation.
 No PR URL, remote CI result or published guide
 is verified; this file is the exact draft payload, not a remote handoff. No deployment
 was performed. Synthetic SIGKILL/restore and the pinned1.12.1→1.12.2 upgrade do not

@@ -163,11 +163,12 @@ not yet a completed publication/manual handoff.
 
 ## Handoff state and retained local artifacts
 
-Push was rejected by host auto-review before execution as private-source export to
-unverified destination `github.com/simon2k/folio-trace`; explicit user approval is
-pending. No retry/bypass, PR, remote CI or published guide exists. Invalid GitHub API
-authentication is a second blocker. Manual5.1–5.3 remain draft only, not a request to
-verify an unpublished revision. All implementation/review commits are local.
+Following explicit user approval on 2026-12-06, the non-force feature-branch push
+succeeded; remote HEAD was verified as `d9a9baad795fcec496e6bc4d0e804023f1efff61`.
+The earlier export-approval blocker is resolved. No PR or remote CI result is
+verified; invalid GitHub API authentication still blocks PR/guide publication.
+Manual5.1–5.3 remain draft until the required publication/CI handoff is complete.
+Runtime inputs and local review evidence are unchanged.
 
 The ordinary `foliotrace-local` frontend/API/ledger stack remains running on loopback
 3000/3001 with its named ledger volume preserved. `.env` is ignored, private0600,
