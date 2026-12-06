@@ -5,23 +5,23 @@
 - **Plan**: `context/changes/durable-ready-workflow-environment/plan.md`
 - **Scope**: Full development phases 1–3; review/publication/manual gates inspected, not recursively executed.
 - **Date**: 2026-12-06
-- **Base/head**: `f4aaa9966b8d82b209ffbb0c20352d2c406391dd` → `511b02d`
-- **Input fingerprint**: `bda96bbab91de69a3a9bdadfa23685d7cc801990273f18dd7fd4e784c5b7d851`
-- **Review passes**: 1/3 cumulative
-- **Stop reason**: None; bounded automatic in-scope fixes follow.
-- **Verdict**: NEEDS ATTENTION
-- **Findings**: 0 critical, 4 warnings, 0 observations
+- **Base/head**: `f4aaa9966b8d82b209ffbb0c20352d2c406391dd` → `b5278f4` (substantive reviewed head; subsequent report/Progress/guide edits are metadata only)
+- **Input fingerprint**: `2c3589c900ce46acc9d3d0f144f989d2b56117d9ac5ac56282602c5a97c76107`
+- **Review passes**: 2/3 cumulative
+- **Stop reason**: None; all actionable findings resolved. Publication remains externally blocked.
+- **Verdict**: APPROVED — local implementation review, not publication readiness or human approval
+- **Findings**: 0 unresolved; four initial warnings fixed
 
 ## Verdicts
 
 | Dimension | Verdict |
 |---|---|
-| Plan Adherence | WARNING |
+| Plan Adherence | PASS |
 | Scope Discipline | PASS |
-| Safety & Quality | WARNING |
+| Safety & Quality | PASS |
 | Architecture | PASS |
 | Pattern Consistency | PASS |
-| Success Criteria | WARNING |
+| Success Criteria | PASS |
 
 ## Findings
 
@@ -73,7 +73,7 @@
 
 Two independent read-only reviewers inspected plan drift and safety/patterns. The drift reviewer independently recomputed the fingerprint matching all safe local reports. No product auth/document/log route, frontend rendering/dependency upgrade, production deployment or destructive developer-volume operation was added. F01 acceptance metadata in concurrent user commit `d76a9d4` is separately identified, unchanged and not an F02 implementation artifact.
 
-Reused inspectable final local evidence: full Docker `all` packaging/readiness/durability/upgrade; SDK altered-byte rejection and transport-timeout denial; six Go tests; five server tests; 70 F01 + five environment tests; both builds/typechecks; default-stack readiness and repeat provisioning. Commands, pins, durations and limitations are in `verification.md`. The four findings require affected tests/reruns before a successful re-review; prior green results do not waive them.
+Reused inspectable final local evidence: full Docker `all` packaging/readiness/durability/upgrade; SDK altered-byte rejection and transport-timeout denial; six Go tests; five server tests; 70 F01 + five environment tests; both builds/typechecks; default-stack readiness and repeat provisioning. Commands, pins, durations and limitations are in `verification.md`. Pass2 re-reviewed all fixes and affected dependencies using both independent reviewers. All four findings are resolved. Final refreshed Node tests: seven; final server tests: five. Full Docker all passed on the current fingerprint: readiness45.668s, durability27.194s (tx3→4→5→6), upgrade14.775s (tx3→4), including advanced corrupted-anchor rejection. Frontend build/typecheck and 70 F01 tests/checker are reused from the final development gate because their sources, locks, configuration and inputs are unchanged; server build/typecheck/tests were rerun after F1. Go6 and complete Docker all were rerun after F2–F4. Remote CI is not substituted with local evidence.
 
 Remote main matches the recorded base over SSH. GitHub API token is invalid; PR, required remote checks and remote reviewer guide remain unavailable. This blocks publication/readiness, not safe local fixes. Manual 5.1–5.3 remain pending; agent review is not human code approval or product acceptance.
 
@@ -82,3 +82,13 @@ Remote main matches the recorded base over SSH. GitHub API token is invalid; PR,
 Read packaging/provisioning and permission boundary first (`compose.yaml`, tool main, server Docker/config), then fresh readiness/global guard and its HTTP/redaction tests, then retained checkpoint/anchor lifecycle and isolated runner/tests. The Go test tool is deliberately not a production verification backend. Lockfiles derive from npm install/Go module resolution; root npm lock and SSR/route sources are unchanged. Extra fixture/packaging helper files and license notices implement planned responsibilities, not independent scope. Full changed-path grouping and measured diff inventory will be saved in the reviewer guide after fixes.
 
 Workflow refinement: these are implementation/evidence defects detected by required review; no causal shared-workflow gap is established. No shared skill or accepted project rule was changed.
+
+
+## Final reviewer handoff
+
+The locally saved `reviews/reviewer-guide.md` covers the full base-to-head diff and
+all changed paths. Read its packaging/provisioning → readiness/guard → retained
+history order and linked `verification.md` runbook. No unexpected scope remains;
+F01 acceptance-only metadata is explicitly attributed to the concurrent user commit.
+Publication/CI criteria4.2–4.3 remain open, as do Manual5.1–5.3. Review is supporting
+agent analysis only; no files marked reviewed or human threads/approvals altered.

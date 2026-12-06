@@ -29,7 +29,7 @@ Dependency: F-01 contract/tooling is present and its saved full implementation r
 | plan | Plan and brief | complete | Plan/brief saved; paths, scope and Phase–Progress mapping validated |
 | plan_review | Plan review | complete | SOUND pass 2/3; three findings fixed; current fingerprints and validation in reviews/plan-review.md |
 | implementation | Development | complete | Phases 1–3 local automated criteria verified; full cross-phase review is next |
-| implementation_review | Implementation review | in_progress | Pass1/3 NEEDS ATTENTION; four bounded coverage/evidence/anchor/deadline fixes follow; remote CI unobserved |
+| implementation_review | Implementation review | blocked | Pass2/3 APPROVED local review, four findings fixed; required remote CI still unavailable |
 | publication | Push and PR | blocked | Invalid GitHub API authentication; SSH main/base now verified, feature not yet pushed |
 | jira_complete | Jira summary and eligible status | skipped | No ticket supplied |
 | manual | Human verification | pending | Follow review/publication; no automatic confirmation |
@@ -42,3 +42,5 @@ Step 1.1 evidence: Node 24.14.0/npm 11.9.0; root and server clean locked install
 Phases 1–2 evidence: pinned Compose images build/start; frontend responds, real readiness is 200, repeat provisioning succeeds. Five server HTTP/config/redaction tests, five Node configuration/orchestration tests and two compiled Go policy tests pass. Isolated readiness rehearsal passes (final formatted inputs: 24.8 seconds). Initial fixture-override miswiring was reproduced with a failing parity test, fixed, and rerun successfully; no shared workflow gap established. Runtime evidence and limits are in verification.md. Full durability/upgrade checks, implementation review and publication remain pending.
 
 Phase 3: final all-mode passed packaging, readiness (45.3s), durability (27.0s; tx3→4→5→6), upgrade (14.8s; tx3→4), proof-byte rejection and transport-timeout denial. Final input fingerprint bda96bbab91de69a3a9bdadfa23685d7cc801990273f18dd7fd4e784c5b7d851. Cross-phase local regression passes; six Go tests, five server tests, 75 combined environment/F-01 tests. CI definition/runbooks added; CI execution and full implementation review are not inferred from these local checks.
+
+Full implementation review pass2/3 APPROVED locally at b5278f4: fixes e5b6b1a (guarded failure coverage), edd0594 (latest-attempt evidence and HTTP deadlines), b5278f4 (SDK-proven retained anchor continuity). Final all-mode input fingerprint 2c3589c900ce46acc9d3d0f144f989d2b56117d9ac5ac56282602c5a97c76107; all scenarios pass including advanced-anchor corruption rejection. Required remote CI remains unobserved; 4.2/4.3 are not complete. Manual5.1–5.3 remain pending with draft instructions only.

@@ -21,7 +21,7 @@ The first isolated run failed because Compose `extends` in the verification over
 
 ## Remaining gates
 
-Full cross-phase implementation review and remote publication/check evidence remain incomplete. The checks-only CI definition exists, but no remote run is observed. Readiness is availability only, never document-integrity verification. Final manual instructions will be completed against the implemented and published revision; no PR/deployment is claimed yet.
+Full cross-phase local implementation review is APPROVED (pass2/3), with four findings fixed. Remote publication/check evidence remains incomplete. The checks-only CI definition exists, but no remote run is observed. Readiness is availability only, never document-integrity verification. Final manual instructions will be completed against the implemented and published revision; no PR/deployment is claimed yet.
 
 ## Draft human runbook — Manual 5.1–5.3 (not yet requested or confirmed)
 
@@ -131,3 +131,31 @@ Manual acceptance; all three canonical Manual rows remain unchecked.
 | upgrade | 14.779s | Pinned 1.12.1 seed tx3 → 1.12.2 verified append tx4; original entries/proofs retained |
 
 Both survival modes reject deterministic altered proof bytes and a delayed transport through the actual SDK verification entrypoint. Successful fixture resources were cleaned; no developer volumes removed. All commands ran from the repository root on Linux x64, Node24.14.0, Docker29.9.3/Compose5.7.0. Image digests are recorded in the manifests and safe local reports. No remote CI, human acceptance or deployment is claimed.
+
+
+## Post-review final evidence
+
+Substantive reviewed revision `b5278f4`, input SHA-256
+`2c3589c900ce46acc9d3d0f144f989d2b56117d9ac5ac56282602c5a97c76107` supersedes
+the earlier full-run fingerprint above. On the same Node/Docker/platform/image pins,
+all-mode run `cf027d06-77de-4696-82d7-bd1af6bd0eca` passed at
+2026-12-06T14:25:19Z: readiness45.668s, durability27.194s, upgrade14.775s.
+Transaction progression is unchanged. Corrupt immutable anchors now fail SDK
+consistency verification both at enrollment and after current-checkpoint advancement;
+normal persisted trust is never rolled backward. Six Go tests passed; the live
+proof/anchor/timeout negatives ran in both survival modes.
+
+Five server tests and strict server typecheck/build passed after extending real
+HTTP handler-count assertions to every malformed/denied/timeout path. Seven Node
+environment tests passed, including latest-attempt evidence failure replacement and
+stalled HTTP-body deadline. The frontend build/typecheck and 70 F01 tests/checker
+reuse the unchanged-input successful final development gate. Default Compose stack
+was also rebuilt/reprovisioned successfully without deleting its ledger volume;
+API readiness returned200 and the compiled default tool ran all six tests.
+
+Both independent reviewers rechecked the fixes and found no unresolved issue.
+Current input fingerprints were independently recomputed. Review outcome is agent
+analysis, not human acceptance. Reports now carry attempt IDs/times and invalidate
+prior success before work; passed is written only after cleanup. Required remote CI,
+PR/guide publication and deployment remain unverified. Draft human steps above are
+not yet a completed publication/manual handoff.

@@ -188,7 +188,7 @@ Official sources checked 2026-12-06 (version-specific source takes precedence ov
 
 #### Automated
 
-- [ ] 4.1 Run `/10x-impl-review durable-ready-workflow-environment --auto-fix`; validate and commit each in-scope fix and save a current full cross-phase review report.
+- [x] 4.1 Run `/10x-impl-review durable-ready-workflow-environment --auto-fix`; validate and commit each in-scope fix and save a current full cross-phase review report.
 - [ ] 4.2 Account for every required automated check on final reviewed inputs with command, revision/fingerprint, runtime/image versions and result; unrun Docker or CI checks remain explicit blockers, not skips counted as passes.
 - [ ] 4.3 Push all change commits to the dedicated branch and create or update the matching head/base PR with an evidence-backed reviewer guide; verify its URL, guide and required remote checks. Never merge automatically.
 
