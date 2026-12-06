@@ -1,7 +1,7 @@
 ---
 change_id: integrity-evidence-contract
 title: Define independent integrity evidence and denial checks
-status: planned
+status: plan_reviewed
 created: 2026-12-06
 updated: 2026-12-06
 archived_at: null
@@ -29,7 +29,7 @@ Preflight: clean tree and index at entry; target absent from active/archive fold
 | setup | Setup and preflight | complete | Identity, dedicated branch and base verified |
 | jira_start | Jira In Progress | skipped | No ticket supplied |
 | plan | Plan and brief | complete | Plan/brief saved; structural and coverage checks passed |
-| plan_review | Plan review | pending | Review current plan; preserve plan-only restriction |
+| plan_review | Plan review | in_progress | Initial review saved: REVISE; two bounded plan fixes pending; plan-only |
 | implementation | Development | pending | Deferred by plan-only scope |
 | implementation_review | Implementation review | pending | Deferred by plan-only scope |
 | publication | Push and PR | pending | No remote configured; outside this run |
