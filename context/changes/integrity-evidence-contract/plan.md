@@ -178,9 +178,9 @@ No production data or runtime interfaces change. New foundation artifacts are no
 
 #### Automated
 
-- [x] 2.1 Run contract consistency checks: `node scripts/verify-integrity-contract.mjs`.
-- [x] 2.2 Run validator regression tests: `node --test scripts/verify-integrity-contract.test.mjs`.
-- [x] 2.3 Confirm the final diff contains only the contract, catalogue, validator/tests and attributable workflow metadata: `git diff --stat aa8b587...HEAD`.
+- [x] 2.1 Run contract consistency checks: `node scripts/verify-integrity-contract.mjs`. — 21cb14d
+- [x] 2.2 Run validator regression tests: `node --test scripts/verify-integrity-contract.test.mjs`. — 21cb14d
+- [x] 2.3 Confirm the final diff contains only the contract, catalogue, validator/tests and attributable workflow metadata: `git diff --stat aa8b587...HEAD`. — 21cb14d
 
 ### Phase 3: Implementation Review and Publication
 

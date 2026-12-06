@@ -40,3 +40,5 @@ Preflight: clean tree and index at entry; target absent from active/archive fold
 Implementation authorization: user explicitly selected “Implement integrity-evidence-contract (Recommended)” on 2026-12-06, superseding the earlier planning-only restriction for F-01 only. No remote is configured; publication remains pending.
 
 Development evidence: JSON parse and specification checker pass; 68/68 tests pass with Node 24.14.0 using approved escalation for subprocess isolation. Sandboxed isolated worker exited without diagnostics; non-isolated diagnosis exposed inherited NODE_TEST_CONTEXT in child CLIs, now stripped in test child environments. No runtime security is proven. Whitespace checks and scoped diff inventory passed.
+
+Review evidence (pass 1): full cross-phase development review saved in reviews/impl-review.md; one bounded IEC-014 precondition clarification queued for automatic correction. Initial 68 tests, checker, JSON and whitespace checks passed; no runtime security claim.
