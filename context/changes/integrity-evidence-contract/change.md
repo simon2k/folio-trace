@@ -29,8 +29,8 @@ Preflight: clean tree and index at entry; target absent from active/archive fold
 | setup | Setup and preflight | complete | Identity, dedicated branch and base verified |
 | jira_start | Jira In Progress | skipped | No ticket supplied |
 | plan | Plan and brief | complete | Plan/brief saved; structural and coverage checks passed |
-| plan_review | Plan review | in_progress | Initial review saved: REVISE; two bounded plan fixes pending; plan-only |
-| implementation | Development | pending | Deferred by plan-only scope |
+| plan_review | Plan review | complete | Current report SOUND, pass 2/3; both findings fixed; plan/brief fingerprints and structural validation recorded |
+| implementation | Development | pending | Deferred by plan-only scope; next future execution row 1.1 |
 | implementation_review | Implementation review | pending | Deferred by plan-only scope |
 | publication | Push and PR | pending | No remote configured; outside this run |
 | jira_complete | Jira summary and eligible status | skipped | No ticket supplied |

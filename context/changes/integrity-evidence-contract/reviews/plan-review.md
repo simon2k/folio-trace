@@ -5,21 +5,21 @@
 - **Plan**: `context/changes/integrity-evidence-contract/plan.md`
 - **Mode**: Deep; automatic in-scope fixes; inherited plan-only restriction
 - **Date**: 2026-12-06
-- **Reviewed inputs**: Initial plan/brief revision `c9b5bafc10ade78cb06472ed9f998aecb8cd85e9`; fingerprints below.
-- **Verdict**: REVISE
-- **Review passes**: 1/3
-- **Stop reason**: None; two bounded specification fixes ready for automatic application
+- **Reviewed inputs**: Current plan/brief at `fc42b93`; current and initial fingerprints below; grounded dependencies unchanged from initial revision `c9b5bafc10ade78cb06472ed9f998aecb8cd85e9`.
+- **Verdict**: SOUND
+- **Review passes**: 2/3
+- **Stop reason**: All actionable in-scope findings resolved; implementation explicitly deferred by inherited plan-only restriction
 - **Findings**: 0 critical, 2 warnings, 0 observations; 2 FIXED, 0 PENDING
 
 ## Verdicts
 
 | Dimension | Verdict |
 |---|---|
-| End-State Alignment | WARNING |
+| End-State Alignment | PASS |
 | Lean Execution | PASS |
 | Architectural Fitness | PASS |
 | Blind Spots | PASS |
-| Plan Completeness | WARNING |
+| Plan Completeness | PASS |
 
 ## Grounding
 
@@ -58,7 +58,14 @@ Primary references re-opened on 2026-12-06: [verified reads](https://immudb.io/d
 
 ## Input fingerprints
 
-SHA-256 at initial review:
+Current reviewed plan/brief at `fc42b93`:
+
+| Input | SHA-256 |
+|---|---|
+| plan.md | c46b948d59170c40fa73892d1db8290e5a253a54733ba82d1bbc688dc6482ccf |
+| plan-brief.md | 6ef00e12746d6ea7c33b43de5335ee487c4aa1468d23a3cc5aa94ad326137fab |
+
+SHA-256 at initial review (dependency fingerprints remain current):
 
 | Input | SHA-256 |
 |---|---|
@@ -76,6 +83,12 @@ SHA-256 at initial review:
 Initial mechanical scan passed: exactly one final Progress section; four matching Phase headings; eleven matching success criteria/Progress rows, all pending; eighteen stable scenario IDs; no checkboxes in Phase bodies. `git diff --check` passed. No implementation tests, application build/typecheck, contract/checker creation, publication or Jira actions were performed. A temporary review-helper invocation used unavailable `python`, then passed with available `python3`; this environment command mismatch did not alter artifacts or establish a workflow defect.
 
 One coherent review unit remains; no speculative runtime/proof framework or product-policy expansion is required. The existing independent-custody, compromised-host copying, unseen-fork, stale-evidence and human-attribution limitations remain mandatory. No supported workflow-refinement candidate was identified; no shared skills/rules or project lessons were changed.
+
+## Re-review outcome
+
+Pass 1 found two warnings and saved REVISE before edits (`a335675`). F1 was fixed in `4fcfe58`; F2 was fixed in `fc42b93`. Pass 2 re-read the changed semantics and brief, checked their fit with unchanged PRD/roadmap constraints, and found no remaining actionable or blocking issue. All five dimensions now PASS. Zero findings were skipped, accepted or dismissed; zero remain pending.
+
+Final validation: four matching phases; eleven exact success-criterion/Progress matches, all unchecked; eighteen stable scenario IDs; sole final Progress block; no execution checkboxes elsewhere. `git diff --check aa8b587...HEAD` passed. The entire base-to-head changed-file inventory contains only this change’s plan, brief, change metadata and review report; no foundation contract, catalogue, scripts or application code was created. Git remote inventory remains empty. Saving/committing required host escalation for the protected Git directory; narrow escalation succeeded without changing safeguards. These repository/environment constraints do not establish a workflow-refinement defect.
 
 ## Handoff restrictions
 
