@@ -194,6 +194,6 @@ No production data or runtime interfaces change. New foundation artifacts are no
 
 #### Manual
 
-- [ ] 4.1 Confirm the written trust boundary includes privileged-operator tampering, independent auditor custody and the explicitly stated detection limits.
-- [ ] 4.2 Walk through valid, altered, rolled-back, unanchored, omitted-event and unavailable-evidence examples; confirm the stated results never overclaim verification or authorize content on failed gates.
-- [ ] 4.3 Confirm each unlocked roadmap slice has specific acceptance obligations and that scenario/checker success is not presented as proof of implemented security.
+- [x] 4.1 Confirm the written trust boundary includes privileged-operator tampering, independent auditor custody and the explicitly stated detection limits.
+- [x] 4.2 Walk through valid, altered, rolled-back, unanchored, omitted-event and unavailable-evidence examples; confirm the stated results never overclaim verification or authorize content on failed gates.
+- [x] 4.3 Confirm each unlocked roadmap slice has specific acceptance obligations and that scenario/checker success is not presented as proof of implemented security.

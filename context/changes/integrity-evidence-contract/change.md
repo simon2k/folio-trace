@@ -34,7 +34,7 @@ Preflight: clean tree and index at entry; target absent from active/archive fold
 | implementation_review | Implementation review | complete | Full phases 1–2 review APPROVED; IEC-014 clarified; 70 tests and final checker/JSON/whitespace checks pass |
 | publication | Push and PR | blocked | origin configured; GitHub API returns 401 Bad credentials; remote branch listing empty |
 | jira_complete | Jira summary and eligible status | skipped | No ticket supplied |
-| manual | Human verification | pending | Draft verification.md prepared; defer final handoff until publication |
+| manual | Human verification | complete | User accepted all three presented checks on 2026-12-06; unchanged reviewed artifacts |
 | finalization | Final metadata and push | pending | Future authorized implementation lifecycle |
 
 Implementation authorization: user explicitly selected “Implement integrity-evidence-contract (Recommended)” on 2026-12-06, superseding the earlier planning-only restriction for F-01 only. No remote is configured; publication remains pending.
@@ -46,3 +46,5 @@ Review evidence (pass 1): full cross-phase development review saved in reviews/i
 Final review evidence (pass 2): APPROVED, F1 fixed with explicit historical-preview authorization and successful durable pre-release recording; two focused gate mutations added, 70/70 tests passed on final fingerprinted inputs. Progress 3.1–3.2 complete; 3.3 and 4.1–4.3 remain pending. No runtime application security or human approval inferred.
 
 Publication attempt (2026-12-06): user supplied https://github.com/simon2k/folio-trace.git; configured as origin after confirming no existing remote. `gh repo view simon2k/folio-trace` failed with HTTP 401 Bad credentials from the configured GITHUB_TOKEN. `git ls-remote --symref origin HEAD refs/heads/main refs/heads/codex/integrity-evidence-contract` succeeded with no refs; no remote base/default branch could be verified. No push or PR creation attempted. Need working GitHub authentication and confirmation of how to establish the main baseline if the repository is empty. Do not silently push a default branch.
+
+Human acceptance (2026-12-06): after presentation of Manual 4.1 trust boundaries, 4.2 representative scenario outcomes and 4.3 downstream obligations, user stated “I'd accept it as it is now”. Recorded acceptance of 4.1–4.3 against the unchanged contract/catalogue/checker/tests from ce7eae4; this is document acceptance, not independent runtime security testing. Publication criterion 3.3 remains unreconciled: the user pushed the implementation directly to main (previously observed origin/main c0d1529), without a PR. No PR requirement is waived by this acceptance. The user requested a separate F-01 acceptance commit, excluding all F-02 work.

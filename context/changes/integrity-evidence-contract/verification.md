@@ -38,3 +38,7 @@ Prerequisites: read access to reviewed repository revision and final PR once pub
 ## Evidence to collect later
 
 For each Manual ID, record explicit human result, reviewed commit and any sanitized issue description. No result has been supplied; plan Progress remains authoritative and all three manual rows remain pending. No duplicate checklist is maintained here.
+
+## Human acceptance — 2026-12-06
+
+User confirmed acceptance of all three presented review groups: “I'd accept it as it is now”. Manual 4.1, 4.2 and 4.3 are accepted against the unchanged ce7eae4 contract/catalogue/checker/test inputs (verified by path-scoped Git diff). This is product/document acceptance, not a claim that the user executed runtime tests. The earlier pending-human text is superseded by this entry. Publication/PR reconciliation remains outstanding; no implied waiver or PR approval. Acceptance metadata is isolated in a dedicated F-01 commit, excluding F-02 files.
