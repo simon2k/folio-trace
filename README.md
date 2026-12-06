@@ -1,87 +1,40 @@
-# Welcome to React Router!
+# FolioTrace
 
-A modern, production-ready template for building full-stack React applications using React Router.
+FolioTrace is a planned business-document audit application for tracking document versions, access history, and evidence of integrity. The intended users are internal auditors and compliance officers. **This repository is not yet a working audit product:** it currently contains the React Router frontend starter, product plans, and a specification-level integrity-evidence validator. It does not yet contain the planned NestJS backend, immudb integration, authentication, document storage, or verification service.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+## Current stack
 
-## Features
+- React Router 8, React 19, TypeScript, Vite, and Tailwind CSS 4.
+- npm with `package-lock.json`; Node.js 24 is specified in `.tool-versions` and the Dockerfile.
+- The checked-in React Router configuration currently enables server-side rendering (`ssr: true`). The [tech-stack plan](context/foundation/tech-stack.md) describes an intended SPA frontend and separate NestJS backend; that architecture has not been implemented here.
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
-
-## Getting Started
-
-### Installation
-
-Install the dependencies:
+## Run the scaffold
 
 ```bash
-npm install
-```
-
-### Development
-
-Start the development server with HMR:
-
-```bash
+npm ci
 npm run dev
 ```
 
-Your application will be available at `http://localhost:5173`.
+The development server is available at `http://localhost:5173` by default. The home route still displays the upstream React Router welcome page.
 
-## Building for Production
+Other commands:
 
-Create a production build:
+| Command | Purpose |
+| --- | --- |
+| `npm run typecheck` | Generate route types and run strict TypeScript checks. |
+| `npm run build` | Create the client and server bundles in `build/`. |
+| `npm run start` | Serve the built app; run `npm run build` first. |
+| `node scripts/verify-integrity-contract.mjs` | Validate the integrity contract and scenario catalogue for specification consistency; **not** a cryptographic or runtime security check. |
+| `node --test scripts/verify-integrity-contract.test.mjs` | Run the validator's Node.js tests. |
 
-```bash
-npm run build
-```
+There is no repository-wide `test` or `lint` npm script yet.
 
-## Deployment
+## Repository map
 
-### Docker Deployment
+- `app/` — current React Router application; routes are declared in `app/routes.ts`.
+- `context/foundation/` — living product requirements, roadmap, stack decisions, and integrity-evidence contract.
+- `context/changes/` — change-scoped plans and verification notes.
+- `scripts/` — integrity-contract validator and tests.
+- `Dockerfile` — builds and runs the **current frontend scaffold**, not the planned full product.
 
-To build and run using Docker:
-
-```bash
-docker build -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
-```
-
-The containerized application can be deployed to any platform that supports Docker, including:
-
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
-
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.
+Start with the [PRD](context/foundation/prd.md) for requirements and guardrails, the [roadmap](context/foundation/roadmap.md) for delivery slices, and the [integrity evidence contract](context/foundation/integrity-evidence-contract.md) for the proposed verification outcomes and acceptance scenarios. In particular, failed or unavailable checks must not be presented as verified; previews and downloads require successful verification and a recordable access event.

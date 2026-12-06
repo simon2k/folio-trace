@@ -20,7 +20,7 @@ FolioTrace is a business-document audit application. This repository currently c
 
 - Route declarations live in @app/routes.ts; route modules live in `app/routes/`, with generated `./+types/<route>` imports. The shared document shell and error boundary are in @app/root.tsx; Tailwind styles start in @app/app.css.
 - TypeScript uses strict checking, ES modules, and the `~/*` alias for `app/*` per @tsconfig.json. React Router currently has server-side rendering enabled in @react-router.config.ts, despite the SPA intention recorded in @context/foundation/tech-stack.md; inspect the active config before changing rendering behavior.
-- The README is still the upstream starter text; use @context/foundation/prd.md and @context/foundation/roadmap.md for FolioTrace scope. `build/` and `.react-router/` are generated and ignored.
+- The README summarizes the current scaffold; use @context/foundation/prd.md and @context/foundation/roadmap.md for FolioTrace scope. `build/` and `.react-router/` are generated and ignored.
 
 ## Commits and review
 
