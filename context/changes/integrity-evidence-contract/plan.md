@@ -171,16 +171,16 @@ No production data or runtime interfaces change. New foundation artifacts are no
 
 #### Automated
 
-- [x] 1.1 Validate the scenario catalogue as JSON: `node -e "JSON.parse(require('node:fs').readFileSync('context/foundation/integrity-evidence-scenarios.json','utf8'))"`.
-- [x] 1.2 Check changed documentation for whitespace errors: `git diff --check`.
+- [x] 1.1 Validate the scenario catalogue as JSON: `node -e "JSON.parse(require('node:fs').readFileSync('context/foundation/integrity-evidence-scenarios.json','utf8'))"`. — 484358f
+- [x] 1.2 Check changed documentation for whitespace errors: `git diff --check`. — 484358f
 
 ### Phase 2: Contract consistency checker and its regression tests
 
 #### Automated
 
-- [ ] 2.1 Run contract consistency checks: `node scripts/verify-integrity-contract.mjs`.
-- [ ] 2.2 Run validator regression tests: `node --test scripts/verify-integrity-contract.test.mjs`.
-- [ ] 2.3 Confirm the final diff contains only the contract, catalogue, validator/tests and attributable workflow metadata: `git diff --stat aa8b587...HEAD`.
+- [x] 2.1 Run contract consistency checks: `node scripts/verify-integrity-contract.mjs`.
+- [x] 2.2 Run validator regression tests: `node --test scripts/verify-integrity-contract.test.mjs`.
+- [x] 2.3 Confirm the final diff contains only the contract, catalogue, validator/tests and attributable workflow metadata: `git diff --stat aa8b587...HEAD`.
 
 ### Phase 3: Implementation Review and Publication
 
