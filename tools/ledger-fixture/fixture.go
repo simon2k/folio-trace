@@ -18,6 +18,7 @@ import (
 
 	"github.com/codenotary/immudb/embedded/store"
 	"github.com/codenotary/immudb/pkg/api/schema"
+	"github.com/codenotary/immudb/pkg/client"
 	"github.com/codenotary/immudb/pkg/client/state"
 	"github.com/golang/protobuf/proto"
 	"google.golang.org/grpc"
@@ -56,6 +57,7 @@ type manifest struct {
 	Version                  int
 	Database, UUID, Endpoint string
 	Current                  *schema.ImmutableState
+	Anchor                   *schema.ImmutableState `json:"-"`
 	Entries                  []fixtureEntry
 }
 
@@ -94,6 +96,7 @@ func loadManifest(dir string) (*manifest, error) {
 			return nil, errors.New("invalid entry manifest")
 		}
 	}
+	m.Anchor = &anchor
 	return &m, nil
 }
 func saveAtomic(dir, name string, value any) error {
@@ -162,6 +165,24 @@ func validateEntry(actual *schema.Entry, expected fixtureEntry) error {
 	}
 	return nil
 }
+
+// Prove the immutable anchor to the separately retained current checkpoint.
+// This temporary state never replaces persisted current trust or enrolls from server.
+func verifyAnchor(ctx context.Context, c client.ImmuClient, m *manifest, current *sealedState) error {
+	if m.Anchor == nil {
+		return errors.New("missing anchor")
+	}
+	anchored := &sealedState{current: proto.Clone(m.Anchor).(*schema.ImmutableState)}
+	c.WithStateService(anchored)
+	defer c.WithStateService(current)
+	if _, err := c.VerifiedTxByID(ctx, m.Current.TxId); err != nil {
+		return err
+	}
+	if anchored.current.TxId != m.Current.TxId || !bytes.Equal(anchored.current.TxHash, m.Current.TxHash) {
+		return errors.New("anchor continuity conflict")
+	}
+	return nil
+}
 func runFixture(ctx context.Context, mode string) error {
 	host, db, secret, dir := os.Getenv("LEDGER_HOST"), os.Getenv("LEDGER_DATABASE"), os.Getenv("LEDGER_WRITER_PASSWORD"), os.Getenv("STATE_DIR")
 	if !identifier.MatchString(host) || !identifier.MatchString(db) || !password.MatchString(secret) || dir != "/state" {
@@ -218,6 +239,9 @@ func runFixture(ctx context.Context, mode string) error {
 	sealed := &sealedState{current: proto.Clone(m.Current).(*schema.ImmutableState)}
 	c.WithStateService(sealed)
 	if mode != "seed" {
+		if err = verifyAnchor(ctx, c, m, sealed); err != nil {
+			return err
+		}
 		if _, err = c.VerifiedTxByID(ctx, current.TxId); err != nil {
 			return err
 		}
@@ -231,6 +255,13 @@ func runFixture(ctx context.Context, mode string) error {
 			}
 		}
 		if mode == "check-tampered" {
+			// Corrupt the retained anchor after advancement as well as at enrollment.
+			corrupt := *m
+			corrupt.Anchor = proto.Clone(m.Anchor).(*schema.ImmutableState)
+			corrupt.Anchor.TxHash[0] ^= 1
+			if err = verifyAnchor(ctx, c, &corrupt, sealed); !errors.Is(err, store.ErrCorruptedData) {
+				return errors.New("corrupt retained anchor accepted")
+			}
 			service := c.GetServiceClient()
 			c.WithServiceClient(alteredProofClient{service})
 			_, err = c.VerifiedGetAt(ctx, m.Entries[0].Key, m.Entries[0].Tx)

@@ -57,7 +57,7 @@
   - Tradeoff: One extra historical proof request per verification.
   - Confidence: HIGH — the pinned SDK exposes verified transaction reads and canonical transaction-header hashing.
   - Blind spot: Production custody remains explicitly out of scope.
-- **Decision**: PENDING
+- **Decision**: FIXED — the decoded anchor initializes temporary sealed SDK state; VerifiedTxByID proves continuity to the retained current checkpoint and its resulting trusted tx/hash must match. Normal current state is restored, never persisted backward. Live negative flips anchor hash before and after checkpoint advancement and requires SDK ErrCorruptedData. Six Go tests and all Docker scenarios pass.
 
 ### F4 — Direct assertion fetches lack the orchestration deadline
 
