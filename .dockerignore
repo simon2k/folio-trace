@@ -10,3 +10,8 @@ build
 .workflow-evidence
 **/*.log
 README.md
+server
+scripts
+tools
+context
+AGENTS.md

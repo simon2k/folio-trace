@@ -164,16 +164,16 @@ Official sources checked 2026-12-06 (version-specific source takes precedence ov
 
 #### Automated
 
-- [x] 1.1 Clean installs and isolated builds pass: `npm ci`, `npm --prefix server ci`, `npm run typecheck`, `npm run build`, `npm --prefix server run typecheck` and `npm --prefix server run build`.
-- [ ] 1.2 Configuration and provisioning tests pass: `node --test scripts/workflow-environment.test.mjs` and `docker compose --profile tools run --rm ledger-tools test`.
-- [ ] 1.3 With generated local credentials, `docker compose config --quiet` and `docker compose up --build -d` succeed; only frontend/API loopback ports are published, ledger data persists in its named volume and the existing frontend responds.
+- [x] 1.1 Clean installs and isolated builds pass: `npm ci`, `npm --prefix server ci`, `npm run typecheck`, `npm run build`, `npm --prefix server run typecheck` and `npm --prefix server run build`. — 81f7d67
+- [x] 1.2 Configuration and provisioning tests pass: `node --test scripts/workflow-environment.test.mjs` and `docker compose --profile tools run --rm ledger-tools test`.
+- [x] 1.3 With generated local credentials, `docker compose config --quiet` and `docker compose up --build -d` succeed; only frontend/API loopback ports are published, ledger data persists in its named volume and the existing frontend responds.
 
 ### Phase 2: Fail-closed readiness and bounded diagnostics
 
 #### Automated
 
-- [ ] 2.1 `npm --prefix server test` passes readiness, guard, recovery, timeout and diagnostic-redaction tests, including a real HTTP test-only guarded handler that is never invoked when readiness fails.
-- [ ] 2.2 `node scripts/verify-workflow-environment.mjs readiness` passes cold-start, wrong credentials/database, stopped-ledger, recovery and direct-API denial checks against an isolated Compose project.
+- [x] 2.1 `npm --prefix server test` passes readiness, guard, recovery, timeout and diagnostic-redaction tests, including a real HTTP test-only guarded handler that is never invoked when readiness fails.
+- [x] 2.2 `node scripts/verify-workflow-environment.mjs readiness` passes cold-start, wrong credentials/database, stopped-ledger, recovery and direct-API denial checks against an isolated Compose project.
 
 ### Phase 3: History survival and repeatable verification
 

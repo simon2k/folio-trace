@@ -1,0 +1,22 @@
+# Loaded only by the isolated verification runner; never ordinary startup.
+services:
+  api:
+    ports: !override ["127.0.0.1::3001"]
+  frontend:
+    ports: !override ["127.0.0.1::3000"]
+  fixture-api:
+    build:
+      context: server
+      target: verification
+    command: [node, dist/test/fixture-server.js]
+    environment:
+      PORT: "3001"
+      LEDGER_URL: http://ledger:8080
+      LEDGER_DATABASE: ${LEDGER_DATABASE:?Generate .env first}
+      LEDGER_PROBE_USERNAME: ${LEDGER_PROBE_USERNAME:?Generate .env first}
+      LEDGER_PROBE_PASSWORD: ${LEDGER_PROBE_PASSWORD:?Generate .env first}
+    depends_on:
+      ledger-provision:
+        condition: service_completed_successfully
+    networks: [ledger, edge]
+    ports: !override ["127.0.0.1::3001"]

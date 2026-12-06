@@ -39,3 +39,29 @@ There is no repository-wide `test` or `lint` npm script yet.
 - `Dockerfile` — builds and runs the **current frontend scaffold**, not the planned full product.
 
 Start with the [PRD](context/foundation/prd.md) for requirements and guardrails, the [roadmap](context/foundation/roadmap.md) for delivery slices, and the [integrity evidence contract](context/foundation/integrity-evidence-contract.md) for the proposed verification outcomes and acceptance scenarios. In particular, failed or unavailable checks must not be presented as verified; previews and downloads require successful verification and a recordable access event.
+
+## Local workflow environment (foundation only)
+
+```bash
+node scripts/init-workflow-environment.mjs
+docker compose up --build -d
+```
+
+The generator creates a private `.env` only if absent. Never commit it or use these
+credentials in production. The unchanged frontend listens on localhost:3000 and
+the separate API on localhost:3001. `/health/live` means process liveness;
+`/health/ready` probes the configured ledger and returns 503 when unavailable.
+Neither endpoint verifies a document. No document or access-log routes exist.
+
+Ordinary `docker compose down` preserves ledger data. **Do not add `--volumes`**
+to ordinary shutdown; never delete the ledger volume to resolve a startup failure.
+The required one-shot provisioner refuses conflicting existing accounts/settings.
+The API receives only read-only probe credentials. The ledger has no published
+ports. Full production backup/custody and product gates remain downstream work.
+
+Run `node scripts/verify-workflow-environment.mjs readiness` for an isolated
+failure/recovery rehearsal. It creates a unique disposable project and synthetic
+credentials, retains failed fixtures for diagnosis, and deletes only its own
+resources after success. Other lifecycle modes are not implemented yet and fail
+explicitly. Run `docker compose --profile tools run --rm ledger-tools test` for
+the compiled provisioner policy tests.

@@ -1,0 +1,70 @@
+name: foliotrace-local
+services:
+  ledger:
+    image: codenotary/immudb:1.12.2@sha256:a65a1ea8019d95efe74cd9518f6031af6eb886fe318c58a4414b66172292c00e
+    environment:
+      IMMUDB_ADMIN_PASSWORD: ${IMMUDB_ADMIN_PASSWORD:?Generate .env first}
+      IMMUDB_AUTH: "true"
+      IMMUDB_DEVMODE: "false"
+      IMMUDB_SYNCED: "true"
+      IMMUDB_PGSQL_SERVER: "false"
+      IMMUDB_WEB_SERVER: "true"
+    volumes:
+      - ledger-data:/var/lib/immudb
+    networks: [ledger]
+    healthcheck:
+      test: [CMD, /usr/local/bin/immuadmin, status]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+      start_period: 5s
+  ledger-provision:
+    build:
+      context: tools/ledger-fixture
+      target: runtime
+    command: [provision]
+    environment:
+      LEDGER_HOST: ledger
+      LEDGER_DATABASE: ${LEDGER_DATABASE:?Generate .env first}
+      IMMUDB_ADMIN_PASSWORD: ${IMMUDB_ADMIN_PASSWORD:?Generate .env first}
+      LEDGER_PROBE_USERNAME: ${LEDGER_PROBE_USERNAME:?Generate .env first}
+      LEDGER_PROBE_PASSWORD: ${LEDGER_PROBE_PASSWORD:?Generate .env first}
+    depends_on:
+      ledger:
+        condition: service_healthy
+    networks: [ledger]
+    restart: "no"
+  api:
+    build:
+      context: server
+      target: runtime
+    environment:
+      PORT: "3001"
+      LEDGER_URL: http://ledger:8080
+      LEDGER_DATABASE: ${LEDGER_DATABASE:?Generate .env first}
+      LEDGER_PROBE_USERNAME: ${LEDGER_PROBE_USERNAME:?Generate .env first}
+      LEDGER_PROBE_PASSWORD: ${LEDGER_PROBE_PASSWORD:?Generate .env first}
+    ports:
+      - "127.0.0.1:${API_PORT:-3001}:3001"
+    depends_on:
+      ledger-provision:
+        condition: service_completed_successfully
+    networks: [ledger, edge]
+  frontend:
+    build: .
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-3000}:3000"
+    networks: [edge]
+  ledger-tools:
+    profiles: [tools]
+    build:
+      context: tools/ledger-fixture
+      target: verification
+    command: [test]
+    networks: [ledger]
+networks:
+  ledger:
+    internal: true
+  edge: {}
+volumes:
+  ledger-data: {}

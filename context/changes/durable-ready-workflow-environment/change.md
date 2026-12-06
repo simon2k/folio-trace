@@ -28,7 +28,7 @@ Dependency: F-01 contract/tooling is present and its saved full implementation r
 | jira_start | Jira In Progress | skipped | No ticket supplied |
 | plan | Plan and brief | complete | Plan/brief saved; paths, scope and Phase–Progress mapping validated |
 | plan_review | Plan review | complete | SOUND pass 2/3; three findings fixed; current fingerprints and validation in reviews/plan-review.md |
-| implementation | Development | in_progress | Step 1.1 verified; provisioning/Compose next (1.2) |
+| implementation | Development | in_progress | Phases 1–2 verified; next required development step 3.1 (history-survival tooling) |
 | implementation_review | Implementation review | pending | Follow development and final checks |
 | publication | Push and PR | blocked | Invalid GitHub authentication; remote base unverified |
 | jira_complete | Jira summary and eligible status | skipped | No ticket supplied |
@@ -38,3 +38,5 @@ Dependency: F-01 contract/tooling is present and its saved full implementation r
 Implementation preflight refresh: elevated read-only Docker access succeeds (daemon 29.9.3). The earlier daemon denial was sandbox-specific, not an unavailable engine. Exact immudb 1.12.2/1.12.1, Node 24.14.0 Alpine and Go 1.25.0 Alpine manifests resolve on the registry; no runtime behavior has yet been verified. GitHub authentication limitation remains unresolved.
 
 Step 1.1 evidence: Node 24.14.0/npm 11.9.0; root and server clean locked installs succeeded, frontend typecheck/build and server typecheck/build passed. Two named server configuration tests and one environment-generation test pass with elevated process isolation. Their initial missing-module failures established RED; no live ledger behavior is claimed. Root package manifest/lock remain unchanged.
+
+Phases 1–2 evidence: pinned Compose images build/start; frontend responds, real readiness is 200, repeat provisioning succeeds. Five server HTTP/config/redaction tests, five Node configuration/orchestration tests and two compiled Go policy tests pass. Isolated readiness rehearsal passes (final formatted inputs: 24.8 seconds). Initial fixture-override miswiring was reproduced with a failing parity test, fixed, and rerun successfully; no shared workflow gap established. Runtime evidence and limits are in verification.md. Full durability/upgrade checks, implementation review and publication remain pending.
