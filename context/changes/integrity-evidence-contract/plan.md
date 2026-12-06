@@ -186,8 +186,8 @@ No production data or runtime interfaces change. New foundation artifacts are no
 
 #### Automated
 
-- [x] 3.1 Run `/10x-impl-review integrity-evidence-contract --auto-fix`; resolve in-scope findings, validate fixes and save the review report.
-- [x] 3.2 Rerun the contract checker and its regression tests on the final reviewed inputs; record command results and input fingerprints.
+- [x] 3.1 Run `/10x-impl-review integrity-evidence-contract --auto-fix`; resolve in-scope findings, validate fixes and save the review report. — ce7eae4
+- [x] 3.2 Rerun the contract checker and its regression tests on the final reviewed inputs; record command results and input fingerprints. — ce7eae4
 - [ ] 3.3 After an authorized remote destination exists, push the dedicated branch and create or update its PR with an evidence-backed reviewer guide; record and verify the PR URL. Do not merge.
 
 ### Phase 4: Manual Verification

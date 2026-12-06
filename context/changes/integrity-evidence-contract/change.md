@@ -32,9 +32,9 @@ Preflight: clean tree and index at entry; target absent from active/archive fold
 | plan_review | Plan review | complete | Current report SOUND, pass 2/3; both findings fixed; plan/brief fingerprints and structural validation recorded |
 | implementation | Development | complete | Phases 1–2 verified; 68 Node tests pass; review next |
 | implementation_review | Implementation review | complete | Full phases 1–2 review APPROVED; IEC-014 clarified; 70 tests and final checker/JSON/whitespace checks pass |
-| publication | Push and PR | pending | No remote configured; outside this run |
+| publication | Push and PR | blocked | No configured remote; need an authorized repository destination |
 | jira_complete | Jira summary and eligible status | skipped | No ticket supplied |
-| manual | Human verification | pending | Final contract acceptance has not occurred |
+| manual | Human verification | pending | Draft verification.md prepared; defer final handoff until publication |
 | finalization | Final metadata and push | pending | Future authorized implementation lifecycle |
 
 Implementation authorization: user explicitly selected “Implement integrity-evidence-contract (Recommended)” on 2026-12-06, superseding the earlier planning-only restriction for F-01 only. No remote is configured; publication remains pending.
