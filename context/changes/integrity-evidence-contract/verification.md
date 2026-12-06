@@ -3,7 +3,7 @@
 ## Identity and revision
 
 FolioTrace F-01, branch `codex/integrity-evidence-contract`; base `aa8b587`.
-Substantive reviewed implementation: `ce7eae4` (including the earlier contract/tooling commits). No PR exists; no remote is configured. Deployment is not verified and is not required for this documentation/tooling change. No application, ledger, identity or production configuration was changed.
+Substantive reviewed implementation: `ce7eae4` (including the earlier contract/tooling commits). No PR exists; origin is https://github.com/simon2k/folio-trace.git, supplied by the user. Deployment is not verified and is not required for this documentation/tooling change. No application, ledger, identity or production configuration was changed.
 
 ## Agent-observed evidence
 
@@ -11,7 +11,7 @@ The full cross-phase report `reviews/impl-review.md` records APPROVED after two 
 
 ## Publication blocker and review order
 
-An authorized Git remote destination is missing. Supply it before pushing or creating a PR; do not infer one. Publish the evidence-backed guide with review order: contract trust/claim sections → scenarios IEC-001 through IEC-018 → checker/test mutations. Risk focus: independent custody, bounded completeness, all three release gates, historical-version versus rollback distinction. Final human verification handoff is deferred until publication is resolved; checks below are drafts, not requests to approve unfinished publication.
+The user supplied origin, but the GitHub API returned HTTP 401 Bad credentials. Git branch listing succeeded with no refs, so a remote PR base has not been verified. Repair authentication and confirm baseline initialization before publication; no push or PR has been attempted. Publish the evidence-backed guide with review order: contract trust/claim sections → scenarios IEC-001 through IEC-018 → checker/test mutations. Risk focus: independent custody, bounded completeness, all three release gates, historical-version versus rollback distinction. Final human verification handoff is deferred until publication is resolved; checks below are drafts, not requests to approve unfinished publication.
 
 ## Draft human checks
 

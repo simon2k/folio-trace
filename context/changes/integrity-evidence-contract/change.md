@@ -32,7 +32,7 @@ Preflight: clean tree and index at entry; target absent from active/archive fold
 | plan_review | Plan review | complete | Current report SOUND, pass 2/3; both findings fixed; plan/brief fingerprints and structural validation recorded |
 | implementation | Development | complete | Phases 1–2 verified; 68 Node tests pass; review next |
 | implementation_review | Implementation review | complete | Full phases 1–2 review APPROVED; IEC-014 clarified; 70 tests and final checker/JSON/whitespace checks pass |
-| publication | Push and PR | blocked | No configured remote; need an authorized repository destination |
+| publication | Push and PR | blocked | origin configured; GitHub API returns 401 Bad credentials; remote branch listing empty |
 | jira_complete | Jira summary and eligible status | skipped | No ticket supplied |
 | manual | Human verification | pending | Draft verification.md prepared; defer final handoff until publication |
 | finalization | Final metadata and push | pending | Future authorized implementation lifecycle |
@@ -44,3 +44,5 @@ Development evidence: JSON parse and specification checker pass; 68/68 tests pas
 Review evidence (pass 1): full cross-phase development review saved in reviews/impl-review.md; one bounded IEC-014 precondition clarification queued for automatic correction. Initial 68 tests, checker, JSON and whitespace checks passed; no runtime security claim.
 
 Final review evidence (pass 2): APPROVED, F1 fixed with explicit historical-preview authorization and successful durable pre-release recording; two focused gate mutations added, 70/70 tests passed on final fingerprinted inputs. Progress 3.1–3.2 complete; 3.3 and 4.1–4.3 remain pending. No runtime application security or human approval inferred.
+
+Publication attempt (2026-12-06): user supplied https://github.com/simon2k/folio-trace.git; configured as origin after confirming no existing remote. `gh repo view simon2k/folio-trace` failed with HTTP 401 Bad credentials from the configured GITHUB_TOKEN. `git ls-remote --symref origin HEAD refs/heads/main refs/heads/codex/integrity-evidence-contract` succeeded with no refs; no remote base/default branch could be verified. No push or PR creation attempted. Need working GitHub authentication and confirmation of how to establish the main baseline if the repository is empty. Do not silently push a default branch.
